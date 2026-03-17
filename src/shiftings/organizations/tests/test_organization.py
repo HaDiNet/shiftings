@@ -1,4 +1,4 @@
-from django.contrib.auth.models import Group
+from django.contrib.auth.models import Group, Permission
 from django.test import TestCase
 
 from shiftings.accounts.models import User
@@ -53,3 +53,29 @@ class OrganizationTest(TestCase):
         self.assertTrue(is_member('janitor'))
         # group
         self.assertTrue(is_member('gooch'))
+
+    def test_organization_permission_backend(self) -> None:
+        send_mail = Permission.objects.get(codename='send_mail')
+        helper_type = MembershipType.objects.get(pk=3)
+        helper_type.permissions.add(send_mail)
+
+        jd = User.objects.get(username='jd')
+        carla = User.objects.get(username='carla')
+        gooch = User.objects.get(username='gooch')
+        outsider = User.objects.get(username='jordan')
+        admin = User.objects.get(username='elliot')
+
+        self.assertTrue(jd.has_perm('organizations.edit_events', self.organization))
+        self.assertFalse(jd.has_perm('organizations.send_mail', self.organization))
+
+        self.assertFalse(carla.has_perm('organizations.edit_events', self.organization))
+        self.assertTrue(carla.has_perm('organizations.send_mail', self.organization))
+
+        self.assertFalse(gooch.has_perm('organizations.edit_events', self.organization))
+        self.assertTrue(gooch.has_perm('organizations.send_mail', self.organization))
+
+        self.assertFalse(outsider.has_perm('organizations.edit_events', self.organization))
+        self.assertFalse(outsider.has_perm('organizations.send_mail', self.organization))
+
+        self.assertTrue(admin.has_perm('organizations.edit_events', self.organization))
+        self.assertTrue(admin.has_perm('organizations.send_mail', self.organization))
