@@ -88,6 +88,8 @@ class Shift(ShiftBase):
 
     @property
     def participants_missing(self) -> int:
+        if self.max_users == 0:
+            return 0
         return max(self.max_users - self.participant_count, 0)
 
     @property
@@ -96,6 +98,8 @@ class Shift(ShiftBase):
 
     @property
     def required_participants_missing(self) -> int:
+        if self.required_users == 0:
+            return 0
         return max(self.required_users - self.participant_count, 0)
 
     @property

@@ -64,7 +64,7 @@ class User(BaseUser):
         user_ids = [self.pk]
         user_ids += list(self.claimed_org_dummy_users.values_list('pk', flat=True))
         # Single query for all shifts where any of these users is a participant
-        return Shift.objects.filter(participants__user__in=user_ids).count()
+        return Shift.objects.filter(participants__user__in=user_ids).distinct().count()
 
     def get_absolute_url(self):
         return reverse('user_profile')

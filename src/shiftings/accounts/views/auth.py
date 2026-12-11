@@ -82,12 +82,16 @@ if settings.OAUTH_ENABLED:
                 if user is None:
                     messages.error(request, _('Error while creating the user instance!'))
                     return HttpResponseRedirect(settings.LOGIN_URL)
-                
+
                 redirect_to = request.GET.get(REDIRECT_FIELD_NAME)
-                if redirect_to and not url_has_allowed_host_and_scheme(url=redirect_to, allowed_hosts={request.get_host()}):
+                if redirect_to and not url_has_allowed_host_and_scheme(
+                    url=redirect_to,
+                    allowed_hosts={request.get_host()},
+                    require_https=request.is_secure(),
+                ):
                     messages.error(request, _('The redirect url is not safe!'))
                     return HttpResponseRedirect(settings.LOGIN_URL)
-                
+
                 login_user(self.request, user)
                 messages.success(request, _('Successfully logged in!'))
                 return HttpResponseRedirect(redirect_to or settings.LOGIN_REDIRECT_URL)

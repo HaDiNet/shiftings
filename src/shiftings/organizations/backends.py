@@ -2,7 +2,7 @@ from typing import Optional
 
 from django.contrib.auth.backends import ModelBackend
 from django.contrib.auth.models import Permission
-from django.db.models import Model
+from django.db.models import Model, Q
 
 from shiftings.accounts.models import User
 from shiftings.organizations.models import Organization
@@ -23,20 +23,21 @@ class OrganizationPermissionBackend(ModelBackend):
             perms = Permission.objects.all()
             perms = perms.values_list('content_type__app_label', 'codename').order_by()
             return {f'{ct}.{name}' for ct, name in perms}
-        
+
         permissions: set[str] = set()
-        
+
         members = (
             obj.members
+            .filter(Q(user=user_obj) | Q(group__in=user_obj.groups.all()))
             .select_related('type')
             .prefetch_related('type__permissions__content_type')
         )
-        
+
         for member in members:
             permissions.update(
-                    f"{perm.content_type.app_label}.{perm.codename}"
-                    for perm in member.type.permissions.all()
-                )
+                f'{perm.content_type.app_label}.{perm.codename}'
+                for perm in member.type.permissions.all()
+            )
         return permissions
 
     def get_all_permissions(self, user_obj: User, obj: Optional[Organization] = None) -> set[str]:

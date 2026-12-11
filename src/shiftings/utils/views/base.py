@@ -93,11 +93,14 @@ class BaseMixin(AccessMixin, ContextMixin, ABC):
     @property
     def success(self) -> HttpResponse:
         if 'success_url' in self.request.POST:
-            success_url : str = self.request.POST['success_url']
-            if url_has_allowed_host_and_scheme(url=success_url, allowed_hosts={self.request.get_host()}):
+            success_url: str = self.request.POST['success_url']
+            if url_has_allowed_host_and_scheme(
+                url=success_url,
+                allowed_hosts={self.request.get_host()},
+                require_https=self.request.is_secure(),
+            ):
                 return HttpResponseRedirect(success_url)
-            else:
-                raise Http403(_('The provided success url is not allowed. This might be a configuration error.'))
+            raise Http403(_('The provided success url is not allowed. This might be a configuration error.'))
         return HttpResponseRedirect(self.get_success_url())
     
     def get_fail_url(self) -> Optional[str]:
