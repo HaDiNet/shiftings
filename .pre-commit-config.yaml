@@ -21,7 +21,7 @@ repos:
       - id: no-commit-to-branch
       - id: detect-private-key
   - repo: https://github.com/crate-ci/typos
-    rev: v1.44.0
+    rev: v1.53.0
     hooks:
       - id: typos
   - repo: https://github.com/adrienverge/yamllint
@@ -30,15 +30,15 @@ repos:
       - id: yamllint
         args: [-c, .yaml-lint.yml]
   - repo: https://github.com/trufflesecurity/trufflehog
-    rev: v3.93.8
+    rev: v3.100.1
     hooks:
       - id: trufflehog
   - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.30.0
+    rev: v8.30.1
     hooks:
       - id: gitleaks
   - repo: https://github.com/alessandrojcm/commitlint-pre-commit-hook
-    rev: v9.26.0
+    rev: v9.27.0
     hooks:
       - id: commitlint
         stages: [commit-msg]
