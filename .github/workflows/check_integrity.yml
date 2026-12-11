@@ -4,6 +4,9 @@ name: Check Integrity
 
 on: [push, pull_request, workflow_dispatch, workflow_call]
 
+permissions:
+  contents: read
+
 jobs:
   python-versions:
     uses: ./.github/workflows/extract_python_versions.yml
@@ -20,19 +23,23 @@ jobs:
         python-version: ${{ fromJson(needs['python-versions'].outputs.versions) }}
 
     steps:
-    - uses: actions/checkout@v6
-    - name: Set up Python
-      uses: actions/setup-python@v6
-      with:
-        python-version: ${{ matrix.python-version }}
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install ".[docs]"
-    - name: Build documentation and check integrity
-      run: |
-        mkdocs build
-        python src/manage.py check --fail-level=WARNING
+      - uses: actions/checkout@v6
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libldap2-dev libsasl2-dev
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install ".[docs]"
+      - name: Build documentation and check integrity
+        run: |
+          mkdocs build
+          python src/manage.py check --fail-level=WARNING
 
   update-readme-integrity-badges:
     runs-on: ubuntu-latest
@@ -43,15 +50,15 @@ jobs:
       contents: write
 
     steps:
-    - uses: actions/checkout@v6
-      with:
-        ref: ${{ github.ref }}
-    - name: Add integrity badges to README between comments
-      env:
-        PYTHON_VERSIONS: ${{ needs['python-versions'].outputs.versions }}
-        GITHUB_REPOSITORY: ${{ github.repository }}
-      run: python .github/workflows/update_integrity_badges.py
-    - uses: stefanzweifel/git-auto-commit-action@v7
-      with:
-        commit_message: 'ci: update integrity badges in README'
-        file_pattern: README.md
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref }}
+      - name: Add integrity badges to README between comments
+        env:
+          PYTHON_VERSIONS: ${{ needs['python-versions'].outputs.versions }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python .github/workflows/update_integrity_badges.py
+      - uses: stefanzweifel/git-auto-commit-action@v7
+        with:
+          commit_message: 'ci: update integrity badges in README'
+          file_pattern: README.md

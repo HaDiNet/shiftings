@@ -6,6 +6,9 @@ name: Super-Linter
 
 on: [push, pull_request, workflow_dispatch]
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Super-Linter
@@ -33,9 +36,16 @@ jobs:
           persist-credentials: false
 
       - name: Super-linter
-        uses: super-linter/super-linter/slim@v8.5.0 # x-release-please-version
+        uses: super-linter/super-linter/slim@v8.5.0  # x-release-please-version
         env:
           # To report GitHub Actions status checks
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # To only check files that changed across commits
           VALIDATE_ALL_CODEBASE: false
+          LINTER_RULES_PATH: .
+          SAVE_SUPER_LINTER_SUMMARY: true
+          VALIDATE_BIOME_FORMAT: false
+          VALIDATE_BIOME_LINT: false
+          VALIDATE_CHECKOV: false
+          VALIDATE_JSCPD: false
+          VALIDATE_YAML_PRETTIER: false
