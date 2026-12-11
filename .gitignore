@@ -18,3 +18,4 @@ gunicorn.py
 /src/shiftings/templates/local/
 ruff.toml
 .coverage
+noir_results.md
