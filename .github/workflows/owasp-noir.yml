@@ -13,7 +13,7 @@ jobs:
       issues: write
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Run OWASP Noir
         id: noir
@@ -42,7 +42,7 @@ jobs:
 
       - name: Comment Noir Report on PR
         if: github.event_name == 'pull_request' && steps.noir.outputs.report != ''
-        uses: peter-evans/create-or-update-comment@v3
+        uses: peter-evans/create-or-update-comment@v5
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           issue-number: ${{ github.event.pull_request.number }}

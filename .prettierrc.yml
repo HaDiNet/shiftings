@@ -18,20 +18,11 @@ endOfLine: lf
 htmlWhitespaceSensitivity: css
 embeddedLanguageFormatting: auto
 
-# Django template support
-# Handles:
-#   {% ... %}
-#   {{ ... }}
-#   {# ... #}
-plugins:
-  - prettier-plugin-django
-
 # File-specific overrides
 overrides:
   - files:
       - "*.html"
     options:
-      parser: django-html
       tabWidth: 2
 
   - files:
