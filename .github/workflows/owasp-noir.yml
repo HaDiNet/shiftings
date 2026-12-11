@@ -17,7 +17,7 @@ jobs:
 
       - name: Run OWASP Noir
         id: noir
-        uses: owasp-noir/noir@main
+        uses: owasp-noir/noir@v1.6.0
         with:
           base_path: '.'
           techs: 'django'

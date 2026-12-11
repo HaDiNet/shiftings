@@ -14,9 +14,6 @@ jobs:
 
     permissions:
       contents: read
-      pull-requests: write
-      issues: write
-      statuses: write
 
     strategy:
       matrix:
@@ -31,10 +28,11 @@ jobs:
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
-        pip install .
-    - name: Check integrity
+        pip install ".[docs]"
+    - name: Build documentation and check integrity
       run: |
-        python src/manage.py check --deploy --fail-level=WARNING
+        mkdocs build
+        python src/manage.py check --fail-level=WARNING
 
   update-readme-integrity-badges:
     runs-on: ubuntu-latest

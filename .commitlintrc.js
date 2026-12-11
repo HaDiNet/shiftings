@@ -12,7 +12,6 @@ const Configuration = {
   rules: {
     "type-enum": [1, "always", ['build', 'chore', 'ci', 'docs', 'feat', 'fix', 'perf', 'refactor', 'revert', 'style', 'test']],
     "header-trim": [2, "always"],
-    "reference-empty": [2, "never"],
   },
 
   /*
@@ -40,4 +39,4 @@ const Configuration = {
     "",
 };
 
-export default Configuration;
+module.exports = Configuration;

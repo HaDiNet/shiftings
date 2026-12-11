@@ -1,6 +1,6 @@
 # Shiftings
 
-[![Super-Linter](https://github.com/<OWNER>/<REPOSITORY>/actions/workflows/<WORKFLOW_FILE_NAME>/badge.svg)](https://github.com/marketplace/actions/super-linter)
+[![Super-Linter](https://github.com/HaDiNet/shiftings/actions/workflows/super-linter.yml/badge.svg)](https://github.com/HaDiNet/shiftings/actions/workflows/super-linter.yml)
 <!-- Start Integrity Badges -->
 <!-- End Integrity Badges -->
 

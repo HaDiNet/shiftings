@@ -39,4 +39,3 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # To only check files that changed across commits
           VALIDATE_ALL_CODEBASE: false
-          
