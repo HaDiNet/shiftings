@@ -4,6 +4,9 @@ name: Check Integrity
 
 on: [push, pull_request, workflow_dispatch, workflow_call]
 
+permissions:
+  contents: read
+
 jobs:
   python-versions:
     uses: ./.github/workflows/extract_python_versions.yml
@@ -21,6 +24,8 @@ jobs:
 
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
     - name: Set up Python
       uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
       with:
@@ -47,7 +52,8 @@ jobs:
       contents: write
 
     steps:
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    # Credentials must persist so git-auto-commit-action can push the badge update.
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 # zizmor: ignore[artipacked]
       with:
         ref: ${{ github.ref }}
     - name: Add integrity badges to README between comments
