@@ -1,11 +1,11 @@
 .calendar-nav {
   display: grid;
-  grid-column-start: 1;
-  grid-column-end: 8;
+  grid-column: 1 / 8;
   grid-template-columns: 1fr 1fr 1fr;
 }
 
-.calendar-nav > div, .calendar-nav a {
+.calendar-nav > div,
+.calendar-nav a {
   height: 100%;
   width: 100%;
   display: flex;
@@ -22,11 +22,11 @@
 .calendar-legend {
   display: flex;
   flex-direction: row;
-  padding: .25rem;
+  padding: 0.25rem;
 }
 
 .calendar-legend > div {
-  margin-right: .5rem;
+  margin-right: 0.5rem;
 }
 
 .calendar-color-sample {
@@ -38,10 +38,11 @@
 }
 
 .calendar-month {
-  /*border: 1px solid var(--bs-body-color);*/
+  /* border: 1px solid var(--bs-body-color); */
   height: 100%;
   min-width: 700px;
-  /*overflow-x: auto;*/
+
+  /* overflow-x: auto; */
 }
 
 .cal-head {
@@ -50,10 +51,10 @@
   z-index: 999;
 }
 
-.month-head, .week-head {
+.month-head,
+.week-head {
   display: grid;
   position: sticky;
-  position: -webkit-sticky;
   top: -20px;
   grid-template-columns: repeat(7, 1fr);
   grid-auto-rows: 50px;
@@ -69,10 +70,9 @@
 
 .month-head > h3 {
   display: grid;
-  grid-column-start: 1;
-  grid-column-end: 4;
+  grid-column: 1 / 4;
   text-align: left;
-  margin-left: .5rem;
+  margin-left: 0.5rem;
 }
 
 .week {
@@ -103,11 +103,11 @@
 }
 
 .day {
-  padding: 0 .25rem;
+  padding: 0 0.25rem;
 }
 
 .calendar-month > div > div {
-  border: 1px solid var(--bs-body-color)
+  border: 1px solid var(--bs-body-color);
 }
 
 .calendar-shift {
@@ -128,9 +128,8 @@ a.calendar-shift > a:hover {
   color: var(--bs-white);
 }
 
-
 .calendar-entry {
-  margin-bottom: .25rem;
+  margin-bottom: 0.25rem;
 }
 
 .calendar-entry-wrapper {
@@ -158,14 +157,13 @@ a.calendar-shift > a:hover {
   display: block;
 }
 
-
 .noday {
   background: repeating-linear-gradient(
-      45deg,
-      var(--bs-gray-900),
-      var(--bs-gray-700) 10px,
-      var(--bs-gray-900) 10px,
-      var(--bs-gray-900) 20px
+    45deg,
+    var(--bs-gray-900),
+    var(--bs-gray-700) 10px,
+    var(--bs-gray-900) 10px,
+    var(--bs-gray-900) 20px
   );
 }
 
@@ -175,31 +173,34 @@ a.calendar-shift > a:hover {
 
 .planned {
   background: repeating-linear-gradient(
-      315deg,
-      var(--shift-bg-color),
-      var(--shift-bg-color) 40px,
-      transparent 40px,
-      transparent 80px
+    315deg,
+    var(--shift-bg-color),
+    var(--shift-bg-color) 40px,
+    transparent 40px,
+    transparent 80px
   );
-  text-shadow: 1px 1px 1px var(--shift-bg-color),
-  1px -1px 1px var(--shift-bg-color),
-  -1px 1px 1px var(--shift-bg-color),
-  -1px -1px 1px var(--shift-bg-color),
-  0 0 5px var(--shift-bg-color);
+  text-shadow:
+    1px 1px 1px var(--shift-bg-color),
+    1px -1px 1px var(--shift-bg-color),
+    -1px 1px 1px var(--shift-bg-color),
+    -1px -1px 1px var(--shift-bg-color),
+    0 0 5px var(--shift-bg-color);
   color: var(--shift-color) !important;
   border: 3px solid var(--bs-gray-500);
 }
 
 .shift-type {
   background-color: var(--shift-bg-color) !important;
+
   --bs-table-accent-bg: var(--shift-bg-color) !important;
+
   color: var(--shift-color) !important;
-  opacity: .7;
+  opacity: 0.7;
 }
 
 .shift-type a:hover {
-  background-color: rgba(var(--bs-dark-rgb), .5);
-  padding: .1rem .25rem;
+  background-color: rgb(var(--bs-dark-rgb), 0.5);
+  padding: 0.1rem 0.25rem;
 }
 
 .shift-type-table {

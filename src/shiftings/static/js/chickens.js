@@ -1,7 +1,18 @@
 'use strict';
-(function () {
+(() => {
   const url = 'https://www.youtube.com/watch?v=AVlzryCQg8s';
-  const pattern = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+  const pattern = [
+    'ArrowUp',
+    'ArrowUp',
+    'ArrowDown',
+    'ArrowDown',
+    'ArrowLeft',
+    'ArrowRight',
+    'ArrowLeft',
+    'ArrowRight',
+    'b',
+    'a',
+  ];
   let hit = 0;
   let timer;
 
@@ -24,7 +35,7 @@
     if (timer) {
       clearTimeout(timer);
     }
-    timer = setTimeout(() => hit = 0, 2000);
+    timer = setTimeout(() => (hit = 0), 2000);
   }
 
   document.addEventListener('keyup', keyUp);

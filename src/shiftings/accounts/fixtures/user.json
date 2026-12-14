@@ -263,9 +263,7 @@
       "is_staff": false,
       "is_active": true,
       "date_joined": "2022-07-29T17:55:16",
-      "groups": [
-        1
-      ],
+      "groups": [1],
       "user_permissions": []
     }
   },

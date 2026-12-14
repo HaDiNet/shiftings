@@ -79,3 +79,14 @@ where = ['src']
 
 [tool.setuptools.package-data]
 shiftings = ['py.typed']
+
+[tool.typos.files]
+# Vendored third-party assets, translations and (German) demo fixtures.
+extend-exclude = [
+    '*.min.js',
+    '*.min.css',
+    '*.map',
+    'src/locale/',
+    'src/shiftings/static/js/l10n/',
+    'src/shiftings/*/fixtures/',
+]

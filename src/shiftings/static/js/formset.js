@@ -1,11 +1,11 @@
 'use strict';
-(function () {
+(() => {
   function toggleRemove(event) {
     const button = event.currentTarget;
     if (!button.id) {
       return;
     }
-    const id = parseInt(button.id.replace('id_form-', '').replace('_remove', '').replace('_restore', ''));
+    const id = parseInt(button.id.replace('id_form-', '').replace('_remove', '').replace('_restore', ''), 10);
     const form = document.getElementById(`id_form-${id}_container`);
     if (!form) {
       return;
@@ -14,8 +14,10 @@
     const deleteId = `id_form-${id}-DELETE`;
     const deleteElement = document.getElementById(deleteId);
     if (remove && !deleteElement) {
-      form.insertAdjacentHTML('beforeend',
-          `<input type="checkbox" id="${deleteId}" name="form-${id}-DELETE" checked class="d-none">`);
+      form.insertAdjacentHTML(
+        'beforeend',
+        `<input type="checkbox" id="${deleteId}" name="form-${id}-DELETE" checked class="d-none">`
+      );
     } else if (deleteElement) {
       deleteElement.checked = remove;
     }
@@ -32,8 +34,8 @@
   function initialize() {
     const template = document.getElementById('formset_template');
     const totalElement = document.getElementById('id_form-TOTAL_FORMS');
-    let totalValue = parseInt(totalElement.value);
-    const maxValue = parseInt(document.getElementById('id_form-MAX_NUM_FORMS').value);
+    let totalValue = parseInt(totalElement.value, 10);
+    const maxValue = parseInt(document.getElementById('id_form-MAX_NUM_FORMS').value, 10);
     const form = document.getElementById('formset_form') || totalElement.parentElement;
     const insert = document.getElementById('formset_insert') || form;
 
@@ -57,7 +59,7 @@
       }
       const newForm = template.content.cloneNode(true);
       newForm.id = `id_form-${totalValue}-container`;
-      Array.from(newForm.children).forEach(e => {
+      Array.from(newForm.children).forEach((e) => {
         e.id = e.id.replaceAll('__prefix__', totalValue);
         e.innerHTML = e.innerHTML.replaceAll('__prefix__', totalValue);
       });

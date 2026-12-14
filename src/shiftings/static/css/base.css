@@ -49,32 +49,35 @@
   --bs-menu-bg: #0b0c0e;
 }
 
-input, textarea, select, .form-control, .form-select {
+input,
+textarea,
+select,
+.form-control,
+.form-select {
   background-color: var(--bs-dark) !important;
   color: var(--bs-body-color) !important;
 }
 
 input:disabled {
-  opacity: .2 !important;
+  opacity: 0.2 !important;
 }
 
 nav .dropdown {
   z-index: 99999;
 }
 
-/*pagination*/
+/* pagination */
 
 .page-item.disabled .page-link {
   color: var(--bs-body-color);
   background-color: var(--bs-body-bg);
-  opacity: .4;
+  opacity: 0.4;
 }
-
 
 .page-link {
   position: relative;
   display: block;
-  padding: .5rem .75rem;
+  padding: 0.5rem 0.75rem;
   margin-left: -1px;
   line-height: 1.25;
   color: var(--bs-body-color);
@@ -97,7 +100,9 @@ nav .dropdown {
   border-color: var(--bs-body-color) !important;
 }
 
-.plain-link, .link, .link-remove {
+.plain-link,
+.link,
+.link-remove {
   cursor: pointer;
   text-decoration: none;
   color: var(--bs-body-color);
@@ -105,12 +110,15 @@ nav .dropdown {
 
 .link:hover {
   color: var(--bs-teal) !important;
+
   --bs-table-striped-color: var(--bs-teal) !important;
 }
 
 .link-remove:hover {
   color: var(--bs-danger) !important;
+
   --bs-table-striped-color: var(--bs-danger) !important;
+
   border-color: var(--bs-danger) !important;
 }
 
@@ -144,12 +152,11 @@ nav .dropdown {
   background-color: transparent !important;
 }
 
-
 .search-bar {
   border: 2px solid var(--bs-gray-500);
   display: flex;
   flex-direction: inherit;
-  border-radius: .25rem;
+  border-radius: 0.25rem;
   color: var(--bs-gray-500);
   position: relative;
   width: 100%;
@@ -176,7 +183,7 @@ nav .dropdown {
   background: transparent;
   color: inherit;
   position: absolute;
-  margin-left: .5rem;
+  margin-left: 0.5rem;
   top: 0;
   bottom: 0;
   left: 0;
@@ -186,7 +193,8 @@ nav .dropdown {
 
 .search-bar__submit {
   border: 0;
-  /*padding: 3px;*/
+
+  /* padding: 3px; */
   background-color: var(--bs-menu-bg);
   color: inherit;
   margin-left: auto;
@@ -202,9 +210,6 @@ nav .dropdown {
 }
 
 .login-option:hover {
-  -webkit-transition: width 4s ease-in-out;
-  -moz-transition: width 4s ease-in-out;
-  -o-transition: width 4s ease-in-out;
   transition: width 4s ease-in-out;
   cursor: pointer;
   transform: scale(1.25);
@@ -286,37 +291,35 @@ nav .dropdown {
 }
 
 dl.detail-horizontal dt {
-  letter-spacing: .05em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  font-size: .75rem;
+  font-size: 0.75rem;
   color: var(--bs-body-color);
   font-weight: bold;
 }
 
 dl.detail-horizontal dt::after {
-  content: ':';
+  content: ":";
 }
 
 dl.detail-horizontal dd {
-  padding-left: .5rem;
+  padding-left: 0.5rem;
 }
 
 .card-grid {
   grid-template-columns: repeat(auto-fill, 1fr);
-  row-gap: .5rem;
-  column-gap: .5rem;
+  gap: 0.5rem;
 }
 
 .content-container {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(275px, 600px));
-  padding: .5rem;
-  row-gap: 0.5rem;
-  column-gap: 0.5rem;
+  padding: 0.5rem;
+  gap: 0.5rem;
   justify-content: center;
 }
 
-/*calendar*/
+/* calendar */
 .month-grid {
   display: grid;
   grid-template-rows: repeat(6, 1fr);
@@ -324,13 +327,11 @@ dl.detail-horizontal dd {
   justify-items: center;
 }
 
-
-/*organizations*/
+/* organizations */
 .organization-detail-logo {
   height: 175px;
   display: flex;
-  justify-content: center;
-  align-content: center;
+  place-content: center center;
 }
 
 .organization-container {
@@ -348,14 +349,13 @@ dl.detail-horizontal dd {
   text-decoration: none;
 }
 
-
 .organization-content {
   display: grid;
-  grid-template-areas: "data logo"
-                       "data website"
-                       "data contact";
-  grid-template-rows: 1fr auto;
-  grid-template-columns: 2fr 1fr;
+  grid-template:
+    "data logo" 1fr
+    "data website" auto
+    "data contact" auto
+    / 2fr 1fr;
   height: 100%;
 }
 
@@ -367,8 +367,7 @@ dl.detail-horizontal dd {
   grid-area: logo;
   padding: 0.5rem;
   display: flex;
-  justify-content: center;
-  align-content: center;
+  place-content: center center;
   background-color: var(--bs-gray-700);
   border-left: 2px solid var(--bs-body-color);
   border-bottom: 2px solid var(--bs-body-color);
@@ -415,14 +414,13 @@ dl.detail-horizontal dd {
   border-left: 2px solid var(--bs-body-color);
 }
 
-@media (max-width: 900px) {
+@media (width <= 900px) {
   .organization-container {
     height: 25rem;
   }
-
 }
 
-/*shifts*/
+/* shifts */
 
 .shift-card-small {
   max-width: 450px;
@@ -437,10 +435,12 @@ dl.detail-horizontal dd {
 }
 
 .shift-info {
-  max-height: 500px
+  max-height: 500px;
 }
 
-.shift-required, .shift-required button, .shift-required span {
+.shift-required,
+.shift-required button,
+.shift-required span {
   color: var(--bs-orange) !important;
   border-color: var(--bs-orange) !important;
 }
@@ -456,13 +456,12 @@ dl.detail-horizontal dd {
   --bs-accordion-btn-active-icon: var(--bs-accordion-btn-icon);
   --bs-accordion-active-color: var(--bs-body-color);
   --bs-accordion-active-bg: transparent;
-
 }
 
 .popover-body {
   background-color: var(--bs-dark);
-  --bs-popover-body-color: var(--bs-body-color);
 
+  --bs-popover-body-color: var(--bs-body-color);
 }
 
 .shift-info-popover {
@@ -470,17 +469,15 @@ dl.detail-horizontal dd {
   --bs-popover-border-color: var(--bs-dark);
   --bs-popover-header-bg: var(--bs-secondary);
   --bs-popover-body-padding-x: 1rem;
-  --bs-popover-body-padding-y: .5rem;
-
+  --bs-popover-body-padding-y: 0.5rem;
 }
 
 .permission-info-popover {
   --bs-popover-border-color: var(--bs-secondary);
   --bs-popover-header-bg: var(--bs-secondary);
   --bs-popover-body-padding-x: 1rem;
-  --bs-popover-body-padding-y: .5rem;
+  --bs-popover-body-padding-y: 0.5rem;
 }
-
 
 .table-fixed {
   table-layout: fixed;
@@ -488,7 +485,7 @@ dl.detail-horizontal dd {
 }
 
 td.disabled {
-  opacity: 5%;
+  opacity: 0.05;
 }
 
 .calendar-week {
@@ -502,7 +499,8 @@ td.disabled {
   text-align: center;
 }
 
-.week-grid div, .hour-grid div {
+.week-grid div,
+.hour-grid div {
   border-color: var(--bs-gray-700) !important;
 }
 
@@ -535,7 +533,8 @@ All positive z-index values (including 0) were also causing the issue.
 Changing z-index to -1 makes sure backdrop is always behind the modal.
 Changing the position of the modal to anything other than fixed also seemed to fix the issue.
 */
+
 /* TODO: Remove once this is not required anymore */
 .modal-backdrop {
-  z-index: -1 !important;  
+  z-index: -1 !important;
 }
