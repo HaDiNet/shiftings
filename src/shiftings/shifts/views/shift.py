@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import date, datetime
+from datetime import date
 from typing import Any, Dict, Optional
 
 from django.contrib import messages
@@ -160,13 +160,23 @@ class ShiftDeleteView(OrganizationPermissionMixin, DeleteView):
     def get_organization(self) -> Organization:
         return self.get_object().organization
 
+    def is_deletion_allowed(self) -> bool:
+        # Mirrors shifts/shift.html: organization admins may delete any shift, other members with the
+        # delete_shifts permission only shifts that start today or later.
+        if self.object.start.date() >= date.today():
+            return True
+        return self.object.organization.is_admin(self.request.user)
+
+    def form_valid(self, form: BaseForm) -> HttpResponse:
+        # Since Django 4.0, DeleteView deletes in form_valid(), so the check has to live here.
+        if not self.is_deletion_allowed():
+            messages.error(self.request, _('Unable to delete past shifts.'))
+            return HttpResponseRedirect(self.object.get_absolute_url())
+        return super().form_valid(form)
+
     def delete(self, request, *args, **kwargs):
-        self.object = self.get_object()
-        if self.object.start < datetime.now():
-            messages.error(request, _('Unable to delete past shifts.'))
-            return self.render_to_response(self.get_context_data())
-        self.object.delete()
-        return HttpResponseRedirect(self.get_success_url())
+        # Route HTTP DELETE through the same checks as the POST form.
+        return self.post(request, *args, **kwargs)
 
     def get_success_url(self) -> str:
         return reverse('organization', args=[self.object.organization.pk])
