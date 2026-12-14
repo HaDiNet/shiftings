@@ -1,5 +1,6 @@
 'use strict';
-(function () {
+/* global saveAndRestore -- defined in static/js/save_and_restore.js */
+(() => {
   let time_frame;
   let month;
   let weekday;

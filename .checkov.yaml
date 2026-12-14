@@ -1,0 +1,8 @@
+---
+# Don't report passed checks in output
+quiet: true
+
+skip-path:
+  # Local development Keycloak realm. Its client secret ("shiftings-dev-secret")
+  # is a public, development-only value used by docker-compose.dev.yml.
+  - keycloak/realm-export.json

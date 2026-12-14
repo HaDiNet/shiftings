@@ -1,0 +1,4 @@
+[codespell]
+check-hidden =
+# Vendored third-party assets, translations and (German) demo fixtures.
+skip = package-lock.json,*/package-lock.json,*.log,.git,*.min.js,*.min.css,*.map,*/locale/*,*/l10n/*,*/fixtures/*

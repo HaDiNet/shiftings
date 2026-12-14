@@ -1,0 +1,19 @@
+{
+  "threshold": 2.5,
+  "reporters": ["consoleFull"],
+  "ignore": [
+    "**/__snapshots__/**",
+    "**/node_modules/**",
+    "**/venv/**",
+    "**/.venv/**",
+    "**/migrations/**",
+    "**/locale/**",
+    "**/*.min.js",
+    "**/*.min.css",
+    "**/*.map",
+    "**/static/js/l10n/**",
+    "**/static/docs/**",
+    "site/**"
+  ],
+  "absolute": true
+}

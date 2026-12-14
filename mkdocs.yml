@@ -10,14 +10,14 @@ theme:
   icon:
     repo: fontawesome/brands/git-alt
   palette:
-    - media: "(prefers-color-scheme: light)"
+    - media: '(prefers-color-scheme: light)'
       scheme: default
       primary: green
       accent: light green
       toggle:
         icon: material/lightbulb-outline
         name: Switch to Dark Mode
-    - media: "(prefers-color-scheme: dark)"
+    - media: '(prefers-color-scheme: dark)'
       scheme: slate
       primary: green
       accent: light green
@@ -37,12 +37,12 @@ extra:
 nav:
   - Shifts: 'shifts.md'
   - Organizations:
-    - Overview: 'organizations/index.md'
-    - Member Management: 'organizations/members.md'
-    - Recurring Shifts: 'organizations/recurring.md'
-    - Shift Templates: 'organizations/shift_templates.md'
-    - Shift Types: 'organizations/shift_types.md'
-    - Shift Summary: 'organizations/shift_summary.md'
+      - Overview: 'organizations/index.md'
+      - Member Management: 'organizations/members.md'
+      - Recurring Shifts: 'organizations/recurring.md'
+      - Shift Templates: 'organizations/shift_templates.md'
+      - Shift Types: 'organizations/shift_types.md'
+      - Shift Summary: 'organizations/shift_summary.md'
   - Events:
-    - Coming Soon: 'events/index.md'
+      - Coming Soon: 'events/index.md'
   - Development: 'development.md'

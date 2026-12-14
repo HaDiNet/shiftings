@@ -3,15 +3,19 @@ const Configuration = {
    * Resolve and load @commitlint/config-conventional from node_modules.
    * Referenced packages must be installed
    */
-  extends: ["@commitlint/config-conventional"],
+  extends: ['@commitlint/config-conventional'],
   // config-conventional implements conventional commits rules as defined at https://www.conventionalcommits.org
 
   /*
    * Any rules defined here will override rules from @commitlint/config-conventional
    */
   rules: {
-    "type-enum": [1, "always", ['build', 'chore', 'ci', 'docs', 'feat', 'fix', 'perf', 'refactor', 'revert', 'style', 'test']],
-    "header-trim": [2, "always"],
+    'type-enum': [
+      1,
+      'always',
+      ['build', 'chore', 'ci', 'docs', 'feat', 'fix', 'perf', 'refactor', 'revert', 'style', 'test'],
+    ],
+    'header-trim': [2, 'always'],
   },
 
   /*
@@ -26,7 +30,7 @@ const Configuration = {
    * To see full list, check https://github.com/conventional-changelog/commitlint/blob/master/%40commitlint/is-ignored/src/defaults.ts.
    * To disable those ignores and run rules always, set `defaultIgnores: false` as shown below.
    */
-  ignores: [(commit) => commit === ""],
+  ignores: [(commit) => commit === ''],
   /*
    * Whether commitlint uses the default ignore rules, see the description above.
    */
@@ -35,8 +39,7 @@ const Configuration = {
   /*
    * Custom URL to show upon failure
    */
-  helpUrl:
-    "",
+  helpUrl: '',
 };
 
 module.exports = Configuration;

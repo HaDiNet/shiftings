@@ -1,8 +1,8 @@
-(function() {
+(() => {
   function getElement(child, className) {
     const elements = child.parentNode.getElementsByClassName(className);
     if (elements.length !== 1) {
-      throw new Error(`Didn\'t find exactly one element with the ${className} class.`);
+      throw new Error(`Didn't find exactly one element with the ${className} class.`);
     }
     return elements[0];
   }
@@ -21,7 +21,7 @@
     end.dispatchEvent(new CustomEvent('startChanged', { bubbles: true, target: end }));
   }
 
-  document.addEventListener('input', event => {
+  document.addEventListener('input', (event) => {
     updateSliders(event.target);
   });
 
@@ -29,5 +29,5 @@
     for (const slider of document.getElementsByClassName('time-slider')) {
       updateSliders(slider);
     }
-  })
+  });
 })();

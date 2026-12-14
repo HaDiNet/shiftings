@@ -1,8 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:recommended"
-  ],
+  "extends": ["config:recommended"],
 
   "description": "Renovate configuration for the shiftings project, running every weekend before before 6:00am local time in Berlin, Germany.",
   "timezone": "Europe/Berlin",

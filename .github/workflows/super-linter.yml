@@ -36,9 +36,11 @@ jobs:
           persist-credentials: false
 
       - name: Super-linter
-        uses: super-linter/super-linter/slim@v8.5.0 # x-release-please-version
+        uses: super-linter/super-linter/slim@2da136927bd4a73596db63044b504547c62cb854 # v9.0.0
         env:
           # To report GitHub Actions status checks
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # To only check files that changed across commits
           VALIDATE_ALL_CODEBASE: false
+          LINTER_RULES_PATH: .
+          SAVE_SUPER_LINTER_SUMMARY: true

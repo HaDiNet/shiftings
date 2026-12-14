@@ -23,25 +23,25 @@ jobs:
         python-version: ${{ fromJson(needs['python-versions'].outputs.versions) }}
 
     steps:
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      with:
-        persist-credentials: false
-    - name: Set up Python
-      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-      with:
-        python-version: ${{ matrix.python-version }}
-    - name: Install system dependencies
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y libldap2-dev libsasl2-dev
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install ".[docs]"
-    - name: Build documentation and check integrity
-      run: |
-        mkdocs build
-        python src/manage.py check --fail-level=WARNING
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libldap2-dev libsasl2-dev
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install ".[docs]"
+      - name: Build documentation and check integrity
+        run: |
+          mkdocs build
+          python src/manage.py check --fail-level=WARNING
 
   update-readme-integrity-badges:
     runs-on: ubuntu-latest
@@ -52,16 +52,16 @@ jobs:
       contents: write
 
     steps:
-    # Credentials must persist so git-auto-commit-action can push the badge update.
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 # zizmor: ignore[artipacked]
-      with:
-        ref: ${{ github.ref }}
-    - name: Add integrity badges to README between comments
-      env:
-        PYTHON_VERSIONS: ${{ needs['python-versions'].outputs.versions }}
-        GITHUB_REPOSITORY: ${{ github.repository }}
-      run: python .github/workflows/update_integrity_badges.py
-    - uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.1
-      with:
-        commit_message: 'ci: update integrity badges in README'
-        file_pattern: README.md
+      # Credentials must persist so git-auto-commit-action can push the badge update.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 # zizmor: ignore[artipacked]
+        with:
+          ref: ${{ github.ref }}
+      - name: Add integrity badges to README between comments
+        env:
+          PYTHON_VERSIONS: ${{ needs['python-versions'].outputs.versions }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python .github/workflows/update_integrity_badges.py
+      - uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.1
+        with:
+          commit_message: 'ci: update integrity badges in README'
+          file_pattern: README.md

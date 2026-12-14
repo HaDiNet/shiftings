@@ -1,0 +1,6 @@
+---
+rules:
+  # The '$/...' self-repository syntax is not yet understood by actionlint,
+  # so keep using './.github/workflows/...' for local reusable workflows.
+  self-repository:
+    disable: true
