@@ -6,6 +6,9 @@ name: Super-Linter
 
 on: [push, pull_request, workflow_dispatch]
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Super-Linter
