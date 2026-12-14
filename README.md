@@ -2,6 +2,9 @@
 
 [![Super-Linter](https://github.com/HaDiNet/shiftings/actions/workflows/super-linter.yml/badge.svg)](https://github.com/HaDiNet/shiftings/actions/workflows/super-linter.yml)
 <!-- Start Integrity Badges -->
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://github.com/HaDiNet/shiftings/actions/workflows/check_integrity.yml)
+[![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](https://github.com/HaDiNet/shiftings/actions/workflows/check_integrity.yml)
+[![Python 3.14](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)](https://github.com/HaDiNet/shiftings/actions/workflows/check_integrity.yml)
 <!-- End Integrity Badges -->
 
 This is a simple shift management system. Built and maintained by students from the self-governed student dormitory [HaDiKo](https://www.hadiko.de/).
