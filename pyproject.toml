@@ -90,3 +90,66 @@ extend-exclude = [
     'src/shiftings/static/js/l10n/',
     'src/shiftings/*/fixtures/',
 ]
+
+# Python linter settings, shared by local runs and Super-Linter
+# (see the PYTHON_*_CONFIG_FILE variables in .github/workflows/super-linter.yml).
+# flake8 cannot read pyproject.toml; its settings live in .flake8.
+
+[tool.black]
+line-length = 120
+target-version = ['py312']
+skip-string-normalization = true
+
+[tool.isort]
+profile = 'black'
+line_length = 120
+
+[tool.ruff]
+line-length = 120
+target-version = 'py312'
+
+[tool.ruff.lint]
+# Import order is checked by isort; setattr/getattr with constant names is used
+# deliberately on HttpRequest to set attributes the type stubs do not declare.
+select = ['E', 'W', 'F', 'B']
+ignore = ['B009', 'B010']
+
+[tool.ruff.lint.per-file-ignores]
+'__init__.py' = ['F401', 'F403']
+'src/shiftings/settings.py' = ['F401', 'F403']
+'**/migrations/*.py' = ['E501']
+
+[tool.ruff.format]
+quote-style = 'preserve'
+
+[tool.pylint.main]
+jobs = 0
+
+[tool.pylint.basic]
+# Allow Django migration module names such as 0001_initial.
+module-rgx = '^([0-9]{4}_)?[a-z_][a-z0-9_]*$'
+good-names = ['setUp', 'tearDown', 'setUpTestData']
+
+[tool.pylint.format]
+max-line-length = 120
+
+[tool.pylint.'messages control']
+# Rules that only produce noise on a Django code base (models, views and the
+# ORM confuse pylint without the pylint-django plugin, which Super-Linter does
+# not ship) or that other tools already cover (line length, duplication).
+disable = [
+    'import-error',
+    'missing-module-docstring',
+    'missing-class-docstring',
+    'missing-function-docstring',
+    'too-few-public-methods',
+    'too-many-ancestors',
+    'no-member',
+    'protected-access',
+    'unused-argument',
+    'import-outside-toplevel',
+    'cyclic-import',
+    'duplicate-code',
+    'fixme',
+    'line-too-long',
+]
