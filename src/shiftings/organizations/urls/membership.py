@@ -10,5 +10,5 @@ urlpatterns = [
     path('remove_type/<int:member_pk>/', MembershipTypeRemoveView.as_view(), name='membership_type_remove'),
     # members
     path('add_member/', MembershipAddView.as_view(), name='membership_add_member'),
-    path('remove/<int:member_pk>/', MembershipRemoveView.as_view(), name='membership_remove')
+    path('remove/<int:member_pk>/', MembershipRemoveView.as_view(), name='membership_remove'),
 ]

@@ -1,8 +1,15 @@
 from django.contrib import admin
 
 from shiftings.shifts.models import (
-    OrganizationSummarySettings, Participant, ParticipationPermission, RecurringShift, Shift, ShiftTemplate,
-    ShiftTemplateGroup, ShiftType, ShiftTypeGroup
+    OrganizationSummarySettings,
+    Participant,
+    ParticipationPermission,
+    RecurringShift,
+    Shift,
+    ShiftTemplate,
+    ShiftTemplateGroup,
+    ShiftType,
+    ShiftTypeGroup,
 )
 
 admin.site.register(OrganizationSummarySettings)

@@ -44,8 +44,10 @@ class OrganizationShiftSummaryView(OrganizationPermissionMixin, DetailView):
                 return default
 
         def get_url(_date: date) -> str:
-            return reverse('organization_shift_summary', args=[organization.pk]) + '?' + urlencode(
-                {'time_range': time_range.value, 'year': _date.year, 'month': _date.month}
+            return (
+                reverse('organization_shift_summary', args=[organization.pk])
+                + '?'
+                + urlencode({'time_range': time_range.value, 'year': _date.year, 'month': _date.month})
             )
 
         context_data = super().get_context_data(**kwargs)
@@ -75,5 +77,6 @@ class OrganizationShiftSummaryView(OrganizationPermissionMixin, DetailView):
                 'time_range': time_range,
                 'year': year,
                 'month': month,
-            })
+            }
+        )
         return context_data

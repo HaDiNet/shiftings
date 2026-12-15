@@ -43,10 +43,14 @@ class UserProfileView(BaseLoginMixin, ShiftFilterMixin, DetailView):
         if self.request.path == reverse('user_profile_past'):
             shifts = Shift.objects.filter(start__date__lt=today, participants__user=self.object)
         else:
-            shifts = Shift.objects.filter(Q(start__date__gte=today) &
-                                          (Q(event__in=self.object.events) |
-                                           Q(organization__in=self.object.organizations) |
-                                           Q(participants__user=self.object))).distinct()
+            shifts = Shift.objects.filter(
+                Q(start__date__gte=today)
+                & (
+                    Q(event__in=self.object.events)
+                    | Q(organization__in=self.object.organizations)
+                    | Q(participants__user=self.object)
+                )
+            ).distinct()
         context['shifts'] = get_pagination_context(self.request, shifts.filter(self.get_filters()), 5, 'shifts')
         return context
 
@@ -56,9 +60,7 @@ class UserRegisterView(CreateView):
     model = User
     form_class = UserCreateForm
     success_url = reverse_lazy('user_profile')
-    extra_context = {
-        'create': True
-    }
+    extra_context = {'create': True}
 
     def form_valid(self, form: UserCreateForm) -> HttpResponse:
         user = form.instance
@@ -69,16 +71,13 @@ class UserRegisterView(CreateView):
         token = email_confirm_token_generator.make_token(user)
         url = reverse('confirm_email', args=[uidb64, token])
         confirm_url = f'{self.request.scheme}://{get_current_site(self.request)}{url}'
-        context = {
-            'user': form.instance,
-            'confirm_email_url': confirm_url
-        }
+        context = {'user': form.instance, 'confirm_email_url': confirm_url}
         engine = template.engines['django']
         email = EmailMessage(
             subject=engine.from_string(settings.REGISTRATION_SUBJECT_PATH.read_text('UTF-8')).render(context),
             body=engine.from_string(settings.REGISTRATION_BODY_PATH.read_text('UTF-8')).render(context),
             to=[form.instance.email],
-            from_email=settings.REGISTRATION_FROM_EMAIL or settings.DEFAULT_FROM_EMAIL
+            from_email=settings.REGISTRATION_FROM_EMAIL or settings.DEFAULT_FROM_EMAIL,
         )
         email.send()
         return response
@@ -121,7 +120,6 @@ class UserEditView(BaseLoginMixin, UpdateView):
 
 
 class UserDeleteSelfView(BaseLoginMixin, View):
-
     def delete(self, request, *args, **kwargs):
         if request.POST.get('confirm') != 'true':
             messages.error(self.request, _('Error while deleting your data: Please confirm deletion!'))

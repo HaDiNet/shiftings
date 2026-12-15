@@ -47,7 +47,6 @@ class MembershipTypeEditView(MembershipTypeViewMixin, CreateOrUpdateView):
 
 
 class MembershipTypeRemoveView(MembershipTypeViewMixin, UserPassesTestMixin, DeleteView, FormMixin):
-
     def test_func(self) -> bool:
         membership_type = self._get_object(MembershipType, self.pk_url_kwarg)
         return not (membership_type.admin or membership_type.default)

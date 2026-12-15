@@ -1,8 +1,14 @@
 from django.urls import path
 
 from shiftings.cal.feed.event import EventFeed, PublicEventsFeed
-from shiftings.events.views.event import EventDetailView, EventEditView, EventListView, FutureEventsListView, \
-    MyEventsListView, MyFutureEventsListView
+from shiftings.events.views.event import (
+    EventDetailView,
+    EventEditView,
+    EventListView,
+    FutureEventsListView,
+    MyEventsListView,
+    MyFutureEventsListView,
+)
 
 urlpatterns = [
     path('', EventListView.as_view(), name='events'),

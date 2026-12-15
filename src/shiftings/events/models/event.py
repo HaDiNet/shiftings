@@ -20,8 +20,9 @@ if TYPE_CHECKING:
 
 
 class Event(models.Model):
-    organization = models.ForeignKey('organizations.Organization', on_delete=models.CASCADE,
-                                     verbose_name=_('Organization'), related_name='events')
+    organization = models.ForeignKey(
+        'organizations.Organization', on_delete=models.CASCADE, verbose_name=_('Organization'), related_name='events'
+    )
     name = models.CharField(max_length=255, verbose_name=_('Name'))
     logo = models.ImageField(verbose_name=_('Logo'), upload_to='upload/events/', blank=True, null=True)
 
@@ -34,17 +35,20 @@ class Event(models.Model):
 
     description = models.TextField(verbose_name=_('Description'), blank=True, null=True)
 
-    participation_permissions = GenericRelation('shifts.ParticipationPermission',
-                                                content_type_field='referred_content_type',
-                                                object_id_field='referred_object_id',
-                                                related_query_name='ref_event')
+    participation_permissions = GenericRelation(
+        'shifts.ParticipationPermission',
+        content_type_field='referred_content_type',
+        object_id_field='referred_object_id',
+        related_query_name='ref_event',
+    )
 
     class Meta:
         default_permissions = ()
         ordering = ['name', 'start_date', 'end_date', 'organization']
         constraints = [
-            models.CheckConstraint(name='event_start_after_end',
-                                   condition=models.Q(start_date__lte=models.F('end_date')))
+            models.CheckConstraint(
+                name='event_start_after_end', condition=models.Q(start_date__lte=models.F('end_date'))
+            )
         ]
 
     def __str__(self) -> str:
@@ -66,8 +70,9 @@ class Event(models.Model):
 
     @property
     def needing_shifts(self) -> QuerySet[Shift]:
-        return self.shifts.annotate(user_count=Count('participants')).filter(end__gte=datetime.now(),
-                                                                             required_users__gt=F('user_count'))
+        return self.shifts.annotate(user_count=Count('participants')).filter(
+            end__gte=datetime.now(), required_users__gt=F('user_count')
+        )
 
     @property
     def open_shifts(self) -> QuerySet[Shift]:
@@ -76,8 +81,9 @@ class Event(models.Model):
 
     @property
     def filled_slots(self) -> int:
-        return self.shifts.annotate(user_count=Count('participants')).aggregate(Sum('user_count')).get(
-            'user_count__sum')
+        return (
+            self.shifts.annotate(user_count=Count('participants')).aggregate(Sum('user_count')).get('user_count__sum')
+        )
 
     @property
     def needed_slots(self) -> int:

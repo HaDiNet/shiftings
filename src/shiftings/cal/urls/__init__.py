@@ -1,8 +1,8 @@
 from django.urls import path
 
 from shiftings.cal.views.day_calendar import DetailDayView, ShiftTypesDayView
-from shiftings.cal.views.month_calendar import MonthCalenderView
 from shiftings.cal.views.list import DetailListView, ShiftTypesListView
+from shiftings.cal.views.month_calendar import MonthCalenderView
 
 urlpatterns = [
     path('overview/day/detail/', DetailDayView.as_view(), name='overview_today'),

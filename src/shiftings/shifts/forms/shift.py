@@ -18,8 +18,19 @@ class ShiftForm(ModelForm):
 
     class Meta:
         model = Shift
-        fields = ['name', 'place', 'organization', 'event', 'shift_type', 'start', 'end', 'required_users',
-                  'max_users', 'additional_infos', 'locked']
+        fields = [
+            'name',
+            'place',
+            'organization',
+            'event',
+            'shift_type',
+            'start',
+            'end',
+            'required_users',
+            'max_users',
+            'additional_infos',
+            'locked',
+        ]
 
     def __init__(self, *args: Any, instance: Optional[Shift], **kwargs) -> None:
         super().__init__(*args, instance=instance, **kwargs)
@@ -37,13 +48,16 @@ class ShiftForm(ModelForm):
         end = cleaned_data.get('end')
         if start and end and start > end:
             raise ValidationError(_('End time must be after start time'))
-        
+
         ## TODO: raise form error if not valid, but first implement proper error display in template
         max_length = timedelta(minutes=settings.MAX_SHIFT_LENGTH_MINUTES)
         if end - start > max_length:
-            self.add_error('end', ValidationError(_('Shift is too long, can at most be {max} long').format(
-                max=localize_timedelta(max_length)
-            )))
+            self.add_error(
+                'end',
+                ValidationError(
+                    _('Shift is too long, can at most be {max} long').format(max=localize_timedelta(max_length))
+                ),
+            )
         return cleaned_data
 
 

@@ -49,15 +49,17 @@ class MonthOverviewCalendar(HTMLCalendar):
             s = '%s' % month_name[themonth]
         prev_month = self.current_day.replace(day=1) - relativedelta(months=1)
         next_month = self.current_day.replace(day=1) + relativedelta(months=1)
-        return (f'<tr>'
-                f'<th class="pe-pointer"'
-                f' onclick="window.location.href=\'?month={prev_month.month}&year={prev_month.year}\'">'
-                f'<i class="fas fa-left-long"></i></th>'
-                f'<th colspan="5" class="{self.cssclass_month_head}">{s}</th>'
-                f'<th class="pe-pointer"'
-                f' onclick="window.location.href=\'?month={next_month.month}&year={next_month.year}\'">'
-                f'<i class="fas fa-right-long"></i></th>'
-                f'</tr>')
+        return (
+            f'<tr>'
+            f'<th class="pe-pointer"'
+            f' onclick="window.location.href=\'?month={prev_month.month}&year={prev_month.year}\'">'
+            f'<i class="fas fa-left-long"></i></th>'
+            f'<th colspan="5" class="{self.cssclass_month_head}">{s}</th>'
+            f'<th class="pe-pointer"'
+            f' onclick="window.location.href=\'?month={next_month.month}&year={next_month.year}\'">'
+            f'<i class="fas fa-right-long"></i></th>'
+            f'</tr>'
+        )
 
     def formatday(self, day, weekday):
         """
@@ -68,11 +70,16 @@ class MonthOverviewCalendar(HTMLCalendar):
             return '<td class="%s">&nbsp;</td>' % self.cssclass_noday
         else:
             if day in self.active_days:
-                day_url = reverse('overview_day',
-                                  args=[self.current_day.replace(day=day).isoformat()]) + '?' + urlencode({
-                    'filter': self.model._meta.verbose_name.lower(),
-                    self.model._meta.verbose_name.lower(): self.model.pk
-                })
+                day_url = (
+                    reverse('overview_day', args=[self.current_day.replace(day=day).isoformat()])
+                    + '?'
+                    + urlencode(
+                        {
+                            'filter': self.model._meta.verbose_name.lower(),
+                            self.model._meta.verbose_name.lower(): self.model.pk,
+                        }
+                    )
+                )
                 return f'<td class="{self.cssclasses[weekday]}"><a class="link" href="{day_url}">{day}</a></td>'
             else:
                 return f'<td class="{self.cssclasses[weekday]} disabled">{day}</td>'

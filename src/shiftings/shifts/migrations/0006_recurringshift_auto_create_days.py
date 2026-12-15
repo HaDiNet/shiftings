@@ -5,7 +5,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('shifts', '0005_alter_participationpermission_organization'),
     ]
@@ -14,6 +13,11 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='recurringshift',
             name='auto_create_days',
-            field=models.PositiveSmallIntegerField(default=14, help_text='How many days in advance should the shifts be created?', validators=[django.core.validators.MinValueValidator(1), django.core.validators.MaxValueValidator(366)], verbose_name='Auto create days'),
+            field=models.PositiveSmallIntegerField(
+                default=14,
+                help_text='How many days in advance should the shifts be created?',
+                validators=[django.core.validators.MinValueValidator(1), django.core.validators.MaxValueValidator(366)],
+                verbose_name='Auto create days',
+            ),
         ),
     ]

@@ -19,17 +19,16 @@ class FlatPickrMixin(DateTimeBaseInput):
 
     class Media:
         css = {
-            'all': ('https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css',
-                    'https://npmcdn.com/flatpickr/dist/themes/dark.css')
+            'all': (
+                'https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css',
+                'https://npmcdn.com/flatpickr/dist/themes/dark.css',
+            )
         }
         js = ('https://cdn.jsdelivr.net/npm/flatpickr', f'js/l10n/{get_language()}.js')
 
     def get_context(self, name: str, value: Any, attrs: Optional[dict[str, Any]]) -> dict[str, Any]:
         context = super().get_context(name, value, attrs)
-        context['widget'].update({
-            'format': self.js_format,
-            'no_date': self.no_date,
-            'use_time': self.use_time,
-            'locale': get_language()
-        })
+        context['widget'].update(
+            {'format': self.js_format, 'no_date': self.no_date, 'use_time': self.use_time, 'locale': get_language()}
+        )
         return context

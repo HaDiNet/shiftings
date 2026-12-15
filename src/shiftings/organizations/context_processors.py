@@ -29,6 +29,4 @@ class OrganizationPermissionHolder:
 def organization_permissions(request: HttpRequest) -> dict[str, OrganizationPermissionHolder]:
     if not hasattr(request, 'organization'):
         return {}
-    return {
-        'org_perms': OrganizationPermissionHolder(request.user, getattr(request, 'organization'))
-    }
+    return {'org_perms': OrganizationPermissionHolder(request.user, getattr(request, 'organization'))}

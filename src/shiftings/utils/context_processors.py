@@ -10,12 +10,8 @@ def debug(request: HttpRequest) -> dict[str, Any]:
 
 
 def feature(request: HttpRequest) -> dict[str, dict[str, bool]]:
-    return {
-        'feature': settings.FEATURES
-    }
+    return {'feature': settings.FEATURES}
 
 
 def today(request: HttpRequest) -> dict[str, date]:
-    return {
-        'today': date.today()
-    }
+    return {'today': date.today()}

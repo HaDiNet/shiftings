@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from datetime import date, timedelta
 from math import ceil
-from typing import List, TYPE_CHECKING
+from typing import TYPE_CHECKING, List
 
 from django.db import models
 from django.utils.translation import gettext_lazy as _
@@ -97,5 +97,4 @@ class TimeFrameType(models.IntegerChoices):
 
     @staticmethod
     def _matches_nth_workday_of_a_specific_month(shift: RecurringShift, _date: date) -> bool:
-        return _date.month == shift.month_field \
-            and TimeFrameType._matches_nth_workday_of_the_month(shift, _date)
+        return _date.month == shift.month_field and TimeFrameType._matches_nth_workday_of_the_month(shift, _date)

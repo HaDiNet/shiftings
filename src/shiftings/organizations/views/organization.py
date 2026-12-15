@@ -4,8 +4,8 @@ from datetime import date
 from typing import Any
 
 from django.db.models import QuerySet
-from django.views.generic import DetailView, ListView
 from django.utils.translation import gettext_lazy as _
+from django.views.generic import DetailView, ListView
 
 from shiftings.organizations.forms.membership import MembershipForm
 from shiftings.organizations.forms.organization import OrganizationForm
@@ -23,9 +23,7 @@ class OrganizationListView(BasePermissionMixin, ListView):
     model = Organization
     permission_required = 'organization.admin'
     context_object_name = 'organizations'
-    extra_context = {
-        'full': True
-    }
+    extra_context = {'full': True}
 
     def get_queryset(self) -> QuerySet[Organization]:
         search_param = self.request.GET.get('search_param')
@@ -38,9 +36,7 @@ class OwnOrganizationListView(BaseLoginMixin, ListView):
     template_name = 'organizations/list.html'
     model = Organization
     context_object_name = 'organizations'
-    extra_context = {
-        'full': False
-    }
+    extra_context = {'full': False}
 
     request: UserRequest
 
@@ -67,10 +63,9 @@ class OrganizationShiftsView(OrganizationMemberMixin, DetailView):
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
         today = date.today()
-        context['shifts'] = get_pagination_context(self.request,
-                                                   self.object.shifts.filter(start__date__gte=today,
-                                                                             end__date__gte=today),
-                                                   5, 'shifts')
+        context['shifts'] = get_pagination_context(
+            self.request, self.object.shifts.filter(start__date__gte=today, end__date__gte=today), 5, 'shifts'
+        )
         return context
 
 
@@ -81,12 +76,17 @@ class OrganizationAdminView(OrganizationPermissionMixin, DetailView):
     require_only_one = True
     save_path_in_session = True
     permission_required = (
-        'organizations.see_members', 'organizations.see_statistics', 'organizations.edit_membership_types',
-        'organizations.edit_members', 'organizations.edit_recurring_shifts', 'organizations.edit_shift_templates'
+        'organizations.see_members',
+        'organizations.see_statistics',
+        'organizations.edit_membership_types',
+        'organizations.edit_members',
+        'organizations.edit_recurring_shifts',
+        'organizations.edit_shift_templates',
     )
 
     def get_title(self) -> str:
         return _('{org} Administration').format(org=self.get_object())
+
     def get_organization(self) -> Organization:
         return self.get_object()
 
@@ -94,16 +94,18 @@ class OrganizationAdminView(OrganizationPermissionMixin, DetailView):
         context = super().get_context_data(**kwargs)
         membership_types = []
         for membership_type in self.object.membership_types.all():
-            membership_types.append({
-                'object': membership_type,
-                'members': self.object.members.filter(type=membership_type, user__isnull=False),
-                'groups': self.object.members.filter(type=membership_type, group__isnull=False),
-                'form': self.create_membership_form(membership_type)
-            })
+            membership_types.append(
+                {
+                    'object': membership_type,
+                    'members': self.object.members.filter(type=membership_type, user__isnull=False),
+                    'groups': self.object.members.filter(type=membership_type, group__isnull=False),
+                    'form': self.create_membership_form(membership_type),
+                }
+            )
         context['membership_types'] = membership_types
-        context['shifts'] = get_pagination_context(self.request,
-                                                   self.object.shifts.order_by('-start', '-end', 'name').all(),
-                                                   25, 'shifts')
+        context['shifts'] = get_pagination_context(
+            self.request, self.object.shifts.order_by('-start', '-end', 'name').all(), 25, 'shifts'
+        )
         context['shifts_claimable'] = OrganizationDummyUser.objects.filter(organization=self.object).count() > 0
         return context
 

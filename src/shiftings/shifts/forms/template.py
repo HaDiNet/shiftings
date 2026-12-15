@@ -19,8 +19,9 @@ class SelectOrgShiftTemplateGroupForm(forms.Form):
 
     def __init__(self, organization: Organization, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields['template_group'].queryset = ShiftTemplateGroup.objects.filter(
-            organization=organization).order_by('place', 'name')
+        self.fields['template_group'].queryset = ShiftTemplateGroup.objects.filter(organization=organization).order_by(
+            'place', 'name'
+        )
 
 
 class ShiftTemplateGroupForm(forms.ModelForm):
@@ -34,10 +35,12 @@ class ShiftTemplateGroupForm(forms.ModelForm):
 
 
 class ShiftTemplateForm(forms.ModelForm):
-    start_delay = TimeSliderField(min_value=0, initial=0, max_value=1440,
-                                  step=settings.SHIFT_SLIDER_STEP, label=_('Start Delay'), required=True)
-    duration = TimeSliderField(min_value=0, initial=0, max_value=1440,
-                               step=settings.SHIFT_SLIDER_STEP, label=_('Duration'), required=True)
+    start_delay = TimeSliderField(
+        min_value=0, initial=0, max_value=1440, step=settings.SHIFT_SLIDER_STEP, label=_('Start Delay'), required=True
+    )
+    duration = TimeSliderField(
+        min_value=0, initial=0, max_value=1440, step=settings.SHIFT_SLIDER_STEP, label=_('Duration'), required=True
+    )
 
     template_group: ShiftTemplateGroup
 
@@ -63,8 +66,11 @@ class ShiftTemplateForm(forms.ModelForm):
         if minutes is None:
             raise ValidationError(_('Duration was None please reload and use the slider.'))
         if minutes > settings.MAX_SHIFT_LENGTH_MINUTES:
-            raise ValidationError(_('Shift is too long, can at most be {max} long').format(
-                max=localize_timedelta(timedelta(minutes=settings.MAX_SHIFT_LENGTH_MINUTES))))
+            raise ValidationError(
+                _('Shift is too long, can at most be {max} long').format(
+                    max=localize_timedelta(timedelta(minutes=settings.MAX_SHIFT_LENGTH_MINUTES))
+                )
+            )
         return timedelta(minutes=minutes)
 
 

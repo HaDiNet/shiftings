@@ -54,11 +54,12 @@ class Command(BaseCommand):
             additional_infos='Created by Shift Import',
             start=datetime.combine(start_date, start_time),
             end=datetime.combine(end_date, end_time),
-            locked=True
+            locked=True,
         )
         for participant in template['participants']:
             user = OrganizationDummyUser.objects.filter(first_name=participant, organization=organization).first()
             if not user:
-                user = OrganizationDummyUser.objects.create(first_name=participant, organization=organization,
-                                                            username=uuid.uuid4())
+                user = OrganizationDummyUser.objects.create(
+                    first_name=participant, organization=organization, username=uuid.uuid4()
+                )
             shift.participants.add(Participant.objects.create(user=user))

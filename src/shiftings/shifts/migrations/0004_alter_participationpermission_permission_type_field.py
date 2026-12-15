@@ -4,7 +4,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('shifts', '0003_participationpermission_and_more'),
     ]
@@ -13,6 +12,15 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='participationpermission',
             name='permission_type_field',
-            field=models.PositiveSmallIntegerField(choices=[(0, 'No Permission'), (1, 'See Shift exists'), (2, 'See Shift Details'), (3, 'See Shift Participants'), (4, 'Participate')], verbose_name='Permission Type'),
+            field=models.PositiveSmallIntegerField(
+                choices=[
+                    (0, 'No Permission'),
+                    (1, 'See Shift exists'),
+                    (2, 'See Shift Details'),
+                    (3, 'See Shift Participants'),
+                    (4, 'Participate'),
+                ],
+                verbose_name='Permission Type',
+            ),
         ),
     ]

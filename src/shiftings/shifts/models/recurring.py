@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from datetime import date
-from typing import Optional, TYPE_CHECKING
+from typing import TYPE_CHECKING, Optional
 
 import holidays
 from colorfield.fields import ColorField
@@ -30,37 +30,62 @@ class ProblemHandling(models.IntegerChoices):
 
 class RecurringShift(models.Model):
     name = models.CharField(max_length=100, verbose_name=_('Name'))
-    organization = models.ForeignKey('organizations.Organization', on_delete=models.CASCADE,
-                                     related_name='recurring_shifts', verbose_name=_('Organization'))
+    organization = models.ForeignKey(
+        'organizations.Organization',
+        on_delete=models.CASCADE,
+        related_name='recurring_shifts',
+        verbose_name=_('Organization'),
+    )
 
     time_frame_field = models.PositiveSmallIntegerField(choices=TimeFrameType.choices, verbose_name=_('Timeframe Type'))
-    ordinal = models.PositiveSmallIntegerField(default=1, validators=[MinValueValidator(1), MaxValueValidator(31)],
-                                               help_text='')
+    ordinal = models.PositiveSmallIntegerField(
+        default=1, validators=[MinValueValidator(1), MaxValueValidator(31)], help_text=''
+    )
     week_day_field = WeekDayField(blank=True, null=True)
     month_field = MonthField(blank=True, null=True)
-    first_occurrence = DateField(_('First Occurrence'), help_text=_(
-        'Choose a minimum day for first occurrence and the system will automatically choose the next applicable day.'))
+    first_occurrence = DateField(
+        _('First Occurrence'),
+        help_text=_(
+            'Choose a minimum day for first occurrence and the system will automatically choose the next applicable day.'
+        ),
+    )
     auto_create_days = models.PositiveSmallIntegerField(
         default=settings.AUTO_CREATE_DAYS_DEFAULT,
         validators=[MinValueValidator(settings.AUTO_CREATE_DAYS_MIN), MaxValueValidator(settings.AUTO_CREATE_DAYS_MAX)],
-        verbose_name=_('Auto create days'), help_text=_('How many days in advance should the shifts be created?'))
+        verbose_name=_('Auto create days'),
+        help_text=_('How many days in advance should the shifts be created?'),
+    )
 
-    template = models.ForeignKey('ShiftTemplateGroup', on_delete=models.SET_NULL, verbose_name=_('Shift Template'),
-                                 related_name='recurring_shifts', blank=False, null=True)
+    template = models.ForeignKey(
+        'ShiftTemplateGroup',
+        on_delete=models.SET_NULL,
+        verbose_name=_('Shift Template'),
+        related_name='recurring_shifts',
+        blank=False,
+        null=True,
+    )
 
-    weekend_handling_field = models.PositiveSmallIntegerField(choices=ProblemHandling.choices,
-                                                              verbose_name=_('Weekend problem handling'),
-                                                              default=ProblemHandling.Ignore)
-    weekend_warning = models.TextField(max_length=250, verbose_name=_('Warning text for weekend'), blank=True,
-                                       null=True,
-                                       help_text=_('A maximum of {amount} characters is allowed').format(amount=250))
+    weekend_handling_field = models.PositiveSmallIntegerField(
+        choices=ProblemHandling.choices, verbose_name=_('Weekend problem handling'), default=ProblemHandling.Ignore
+    )
+    weekend_warning = models.TextField(
+        max_length=250,
+        verbose_name=_('Warning text for weekend'),
+        blank=True,
+        null=True,
+        help_text=_('A maximum of {amount} characters is allowed').format(amount=250),
+    )
 
-    holiday_handling_field = models.PositiveSmallIntegerField(choices=ProblemHandling.choices,
-                                                              verbose_name=_('Holidays problem handling'),
-                                                              default=ProblemHandling.Ignore)
-    holiday_warning = models.TextField(max_length=250, verbose_name=_('Warning text for holidays'), blank=True,
-                                       null=True,
-                                       help_text=_('A maximum of {amount} characters is allowed').format(amount=250))
+    holiday_handling_field = models.PositiveSmallIntegerField(
+        choices=ProblemHandling.choices, verbose_name=_('Holidays problem handling'), default=ProblemHandling.Ignore
+    )
+    holiday_warning = models.TextField(
+        max_length=250,
+        verbose_name=_('Warning text for holidays'),
+        blank=True,
+        null=True,
+        help_text=_('A maximum of {amount} characters is allowed').format(amount=250),
+    )
 
     color = ColorField(default='#FD7E14', format='hex', samples=settings.SHIFT_COLOR_PALETTE)
 
@@ -84,10 +109,12 @@ class RecurringShift(models.Model):
     # noinspection PyUnresolvedReferences
     @property
     def repetition_display(self) -> str:
-        return self.get_time_frame_field_display() \
-            .replace(_('Nth'), str(ordinal(self.ordinal))) \
-            .replace(_('[weekday]'), str(self.get_week_day_field_display())) \
+        return (
+            self.get_time_frame_field_display()
+            .replace(_('Nth'), str(ordinal(self.ordinal)))
+            .replace(_('[weekday]'), str(self.get_week_day_field_display()))
             .replace(_('[month]'), str(self.get_month_field_display()))
+        )
 
     @property
     def week_day(self) -> Optional[WeekDay]:
@@ -134,7 +161,7 @@ class RecurringShift(models.Model):
         return self.time_frame_type.matches_day(self, _date)
 
     def create_shifts(self, _date: date) -> None:
-        if self.first_occurrence > _date :
+        if self.first_occurrence > _date:
             return
 
         if self.template is None:

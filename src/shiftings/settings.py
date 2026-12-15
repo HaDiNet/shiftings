@@ -9,6 +9,7 @@ https://docs.djangoproject.com/en/4.0/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/4.0/ref/settings/
 """
+
 import os
 from pathlib import Path
 
@@ -50,13 +51,13 @@ INSTALLED_APPS = [
     'shiftings.events',
     'shiftings.shifts',
     'shiftings.cal',
-    'shiftings.mail'
+    'shiftings.mail',
 ]
 
 FEATURES = {
     'event': False,  # enable events for organizations
     'registration': True,  # enable local registration
-    'gdpr_template': 'local/gdpr_template.sample.html' # add a template for gpdr compliancy information
+    'gdpr_template': 'local/gdpr_template.sample.html',  # add a template for gpdr compliancy information
 }
 
 MIDDLEWARE = [
@@ -69,7 +70,7 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'shiftings.utils.middlewares.http403.Http403Middleware',
-    'shiftings.organizations.middleware.OrganizationPermissionMiddleware'
+    'shiftings.organizations.middleware.OrganizationPermissionMiddleware',
 ]
 
 ROOT_URLCONF = 'shiftings.urls'
@@ -92,7 +93,7 @@ TEMPLATES = [
                 'shiftings.templatetags.debug',
                 'shiftings.templatetags.modal',
                 'shiftings.cal.templatetags.calendar',
-                'shiftings.shifts.templatetags.shifts'
+                'shiftings.shifts.templatetags.shifts',
             ],
             'context_processors': [
                 'shiftings.utils.context_processors.debug',
@@ -125,7 +126,7 @@ AUTH_USER_MODEL = 'accounts.User'
 
 AUTHENTICATION_BACKENDS = [
     'django.contrib.auth.backends.ModelBackend',
-    'shiftings.organizations.backends.OrganizationPermissionBackend'
+    'shiftings.organizations.backends.OrganizationPermissionBackend',
 ]
 
 LOCAL_LOGIN_ENABLED = True
@@ -200,12 +201,12 @@ SERVE_MEDIA_SERVER = ''
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 try:
+    from bootstrap.settings import BOOTSTRAP5
     from shiftings.accounts.settings import *
     from shiftings.cal.settings import *
     from shiftings.events.settings import *
     from shiftings.organizations.settings import *
     from shiftings.shifts.settings import *
-    from bootstrap.settings import BOOTSTRAP5
 
     # try to load local settings (for production settings or rpc passwords)
     from .local_settings import *

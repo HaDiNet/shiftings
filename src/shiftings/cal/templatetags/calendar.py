@@ -12,8 +12,9 @@ register = template.Library()
 
 
 @register.simple_tag()
-def month_overview_calendar(model: Union[Event, Organization], get_data: dict[str, Any],
-                            override_date: Optional[date] = None):
+def month_overview_calendar(
+    model: Union[Event, Organization], get_data: dict[str, Any], override_date: Optional[date] = None
+):
     if override_date is None or override_date < date.today():
         current_date = date.today()
     else:
@@ -25,9 +26,8 @@ def month_overview_calendar(model: Union[Event, Organization], get_data: dict[st
         elif model.end_date < current_date:
             current_date = model.end_date
 
-
     if 'month' in get_data and 'year' in get_data:
-        current_date = date(int(get_data.get('year', current_date.year)),
-                            int(get_data.get('month', current_date.month)),
-                            1)
+        current_date = date(
+            int(get_data.get('year', current_date.year)), int(get_data.get('month', current_date.month)), 1
+        )
     return mark_safe(MonthOverviewCalendar(model).format(current_date or date.today()))

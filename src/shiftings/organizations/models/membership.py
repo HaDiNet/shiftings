@@ -44,8 +44,9 @@ class MembershipType(models.Model):
             UniqueConstraint(fields=['organization', 'default'], name='default_unique_per_organization'),
             CheckConstraint(condition=~Q(admin=False), name='admin_true_or_null'),
             CheckConstraint(condition=~Q(default=False), name='default_true_or_null'),
-            CheckConstraint(condition=(Q(admin=True, default__isnull=True) | Q(admin__isnull=True)),
-                            name='admin_not_default')
+            CheckConstraint(
+                condition=(Q(admin=True, default__isnull=True) | Q(admin__isnull=True)), name='admin_not_default'
+            ),
         ]
 
     def __str__(self) -> str:
@@ -62,21 +63,30 @@ class MembershipType(models.Model):
 
 class Membership(models.Model):
     organization = models.ForeignKey('Organization', on_delete=models.CASCADE, related_name='members')
-    type = models.ForeignKey('MembershipType', on_delete=models.CASCADE, verbose_name=_('Membership Type'),
-                             related_name='memberships')
-    user = models.ForeignKey('accounts.User', on_delete=models.CASCADE, related_name='memberships',
-                             verbose_name=_('User'), blank=True, null=True)
-    group = models.ForeignKey(Group, on_delete=models.CASCADE, related_name='memberships', verbose_name=_('Group'),
-                              blank=True, null=True)
+    type = models.ForeignKey(
+        'MembershipType', on_delete=models.CASCADE, verbose_name=_('Membership Type'), related_name='memberships'
+    )
+    user = models.ForeignKey(
+        'accounts.User',
+        on_delete=models.CASCADE,
+        related_name='memberships',
+        verbose_name=_('User'),
+        blank=True,
+        null=True,
+    )
+    group = models.ForeignKey(
+        Group, on_delete=models.CASCADE, related_name='memberships', verbose_name=_('Group'), blank=True, null=True
+    )
 
     class Meta:
         default_permissions = ()
         ordering = ['type', 'group', 'user']
         constraints = [
             UniqueConstraint(fields=['organization', 'type', 'user'], name='unique_membership_organization_type_user'),
-            UniqueConstraint(fields=['organization', 'type', 'group'],
-                             name='unique_membership_organization_type_group'),
-            CheckConstraint(condition=(~(Q(user__isnull=True) & Q(group__isnull=True))), name='group_or_user')
+            UniqueConstraint(
+                fields=['organization', 'type', 'group'], name='unique_membership_organization_type_group'
+            ),
+            CheckConstraint(condition=(~(Q(user__isnull=True) & Q(group__isnull=True))), name='group_or_user'),
         ]
 
     def __str__(self) -> str:

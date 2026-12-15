@@ -4,7 +4,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('organizations', '0001_initial'),
     ]
@@ -13,6 +12,10 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='organization',
             name='confirm_participation_active',
-            field=models.BooleanField(default=False, help_text='Whether the participants can be confirmed or not. Default: False', verbose_name='Confirm Participants'),
+            field=models.BooleanField(
+                default=False,
+                help_text='Whether the participants can be confirmed or not. Default: False',
+                verbose_name='Confirm Participants',
+            ),
         ),
     ]

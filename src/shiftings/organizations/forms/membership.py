@@ -42,8 +42,9 @@ class MembershipForm(forms.ModelForm):
 
 
 class MembershipTypeForm(forms.ModelForm):
-    permissions = MembershipPermissionField(queryset=Permission.objects.none(), widget=forms.CheckboxSelectMultiple,
-                                            required=False)
+    permissions = MembershipPermissionField(
+        queryset=Permission.objects.none(), widget=forms.CheckboxSelectMultiple, required=False
+    )
 
     class Meta:
         model = MembershipType
@@ -54,7 +55,8 @@ class MembershipTypeForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
         if is_admin and not self.instance.admin:
             self.fields['permissions'].queryset = Permission.objects.filter(
-                content_type=ContentType.objects.get_for_model(MembershipType))
+                content_type=ContentType.objects.get_for_model(MembershipType)
+            )
         else:
             self.fields['permissions'].widget = forms.HiddenInput()
             self.fields['permissions'].disabled = True

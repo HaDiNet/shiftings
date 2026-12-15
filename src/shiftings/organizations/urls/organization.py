@@ -2,8 +2,12 @@ from django.urls import include, path
 
 from shiftings.cal.feed.organization import OrganizationFeed
 from shiftings.organizations.views.organization import (
-    OrganizationAdminView, OrganizationEditView, OrganizationListView, OrganizationSettingsView, OrganizationShiftsView,
-    OwnOrganizationListView
+    OrganizationAdminView,
+    OrganizationEditView,
+    OrganizationListView,
+    OrganizationSettingsView,
+    OrganizationShiftsView,
+    OwnOrganizationListView,
 )
 from shiftings.organizations.views.permission import OrganizationParticipationPermissionEditView
 
@@ -19,9 +23,9 @@ urlpatterns = [
     path('<int:pk>/update/', OrganizationEditView.as_view(), name='organization_update'),
     # feed
     path('<int:pk>/calendar/', OrganizationFeed(), name='organization_calendar'),
-    path('<int:pk>/permission/', OrganizationParticipationPermissionEditView.as_view(),
-         name='org_part_permissions_edit'),
-
+    path(
+        '<int:pk>/permission/', OrganizationParticipationPermissionEditView.as_view(), name='org_part_permissions_edit'
+    ),
     # includes
     path('<int:org_pk>/claim_users/', include('shiftings.organizations.urls.user')),
     path('<int:org_pk>/membership/', include('shiftings.organizations.urls.membership')),
