@@ -9,11 +9,7 @@ TEMPLATE_DEBUG = False
 SECRET_KEY = 'your_production_secret_key'
 
 # Enable/disable features at will
-FEATURES = {
-    'event': False,
-    'registration': True,
-    'gdpr_template': 'local/gdpr_template.html'
-}
+FEATURES = {'event': False, 'registration': True, 'gdpr_template': 'local/gdpr_template.html'}
 
 # Configure OIDC Options
 OAUTH_ENABLED = True

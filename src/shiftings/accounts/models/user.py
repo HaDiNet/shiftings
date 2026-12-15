@@ -48,18 +48,20 @@ class User(BaseUser):
     @property
     def organizations(self) -> QuerySet[Organization]:
         from shiftings.organizations.models import Organization
-        return Organization.objects.filter(Q(members__user=self) |
-                                           Q(members__group__in=self.groups.all())).distinct()
+
+        return Organization.objects.filter(Q(members__user=self) | Q(members__group__in=self.groups.all())).distinct()
 
     @property
     def events(self) -> QuerySet[Event]:
         from shiftings.events.models import Event
+
         organizations = self.organizations
         return Event.objects.filter(organization__in=organizations)
 
     @property
     def shift_count(self) -> int:
         from shiftings.shifts.models import Shift
+
         total = Shift.objects.filter(participants__user=self).count()
         for claimed_user in self.claimed_org_dummy_users.all():
             total += Shift.objects.filter(participants__user=claimed_user).count()

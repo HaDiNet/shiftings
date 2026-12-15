@@ -22,14 +22,21 @@ class Month(IntegerChoices):
 
 
 class MonthField(PositiveSmallIntegerField):
-    def __init__(self, choices: Any = None, verbose_name: str = _('Month'), validators: Any = None,
-                 **kwargs: Any) -> None:
-        super().__init__(choices=(choices or Month.choices), verbose_name=verbose_name,
-                         validators=(validators or [MinValueValidator(1), MaxValueValidator(12)]), **kwargs)
+    def __init__(
+        self, choices: Any = None, verbose_name: str = _('Month'), validators: Any = None, **kwargs: Any
+    ) -> None:
+        super().__init__(
+            choices=(choices or Month.choices),
+            verbose_name=verbose_name,
+            validators=(validators or [MinValueValidator(1), MaxValueValidator(12)]),
+            **kwargs,
+        )
 
 
 class MonthDayField(PositiveSmallIntegerField):
-    def __init__(self, verbose_name: str = _('Day of the Month'), validators: Any = None,
-                 **kwargs: Any) -> None:
-        super().__init__(verbose_name=verbose_name,
-                         validators=(validators or [MinValueValidator(1), MaxValueValidator(31)]), **kwargs)
+    def __init__(self, verbose_name: str = _('Day of the Month'), validators: Any = None, **kwargs: Any) -> None:
+        super().__init__(
+            verbose_name=verbose_name,
+            validators=(validators or [MinValueValidator(1), MaxValueValidator(31)]),
+            **kwargs,
+        )

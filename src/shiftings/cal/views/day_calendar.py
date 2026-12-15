@@ -34,17 +34,19 @@ class DayView(CalendarBaseView, ABC):
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
         theday = date.fromisoformat(self.kwargs.get('theday')) if 'theday' in self.kwargs else date.today()
-        context.update({
-            'current_date': date.today(),
-            'theday': theday,
-            'next_url': self.get_url(theday + timedelta(days=1)),
-            'prev_url': self.get_url(theday - timedelta(days=1)),
-            'today_url': reverse('overview_today' + self.url_name_suffix),
-            'day_hours': list(range(24)),
-            'shifts': self.get_shifts(theday),
-            'add_self_form': AddSelfParticipantForm(self.object, initial={'user': self.request.user}),
-            'select_day_form': SelectDayForm(),
-        })
+        context.update(
+            {
+                'current_date': date.today(),
+                'theday': theday,
+                'next_url': self.get_url(theday + timedelta(days=1)),
+                'prev_url': self.get_url(theday - timedelta(days=1)),
+                'today_url': reverse('overview_today' + self.url_name_suffix),
+                'day_hours': list(range(24)),
+                'shifts': self.get_shifts(theday),
+                'add_self_form': AddSelfParticipantForm(self.object, initial={'user': self.request.user}),
+                'select_day_form': SelectDayForm(),
+            }
+        )
         return context
 
     def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
@@ -55,22 +57,17 @@ class DayView(CalendarBaseView, ABC):
 
 
 class DetailDayView(DayView):
-    extra_context = {
-        'day_calendar_template': 'cal/template/day_calendar_xs.html'
-    }
+    extra_context = {'day_calendar_template': 'cal/template/day_calendar_xs.html'}
 
     def get_shifts(self, theday: date) -> Any:
-        shift_filter = (Q(start__date=theday) | Q(end__date=theday, end__gt=theday) |
-                        Q(start__lt=theday, end__gt=theday))
+        shift_filter = Q(start__date=theday) | Q(end__date=theday, end__gt=theday) | Q(start__lt=theday, end__gt=theday)
         shift_filter &= self.get_filters()
         shifts = Shift.objects.filter(shift_filter).order_by('start', 'end', 'shift_type')
         return [shift for shift in shifts if shift.can_see(self.request.user)]
 
 
 class ShiftTypesDayView(DayView):
-    extra_context = {
-        'day_calendar_template': 'cal/template/day_calendar_shift_types.html'
-    }
+    extra_context = {'day_calendar_template': 'cal/template/day_calendar_shift_types.html'}
     url_name_suffix = '_shift_types'
 
     def get_shifts(self, theday: date):
@@ -78,10 +75,7 @@ class ShiftTypesDayView(DayView):
         shifts = Shift.objects.filter(shift_filter).order_by('start', 'shift_type')
         shifts = [shift for shift in shifts if shift.can_see_details(self.request.user)]
         add_default = False
-        shift_idx_type = {
-            'time_containers': {},
-            'types': list(ShiftType.objects.filter(shift__in=shifts).distinct())
-        }
+        shift_idx_type = {'time_containers': {}, 'types': list(ShiftType.objects.filter(shift__in=shifts).distinct())}
         for shift in shifts:
             if shift.shift_type is None:
                 add_default = True

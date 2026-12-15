@@ -10,10 +10,12 @@ from shiftings.utils.fields.date_time import DateFormField
 
 class ShiftFilterForm(forms.Form):
     own_shifts_checkbox = BooleanField(widget=forms.CheckboxInput, label=_('Shifts I participate in'), required=False)
-    select_org_field = ModelMultipleChoiceField(queryset=Organization.objects.none(), widget=CheckboxSelectMultiple,
-                                                required=False)
-    select_event_field = ModelMultipleChoiceField(queryset=Event.objects.none(), widget=CheckboxSelectMultiple,
-                                                  required=False)
+    select_org_field = ModelMultipleChoiceField(
+        queryset=Organization.objects.none(), widget=CheckboxSelectMultiple, required=False
+    )
+    select_event_field = ModelMultipleChoiceField(
+        queryset=Event.objects.none(), widget=CheckboxSelectMultiple, required=False
+    )
     start_after_field = DateFormField(label=_('Date YYYY-MM-DD'), required=False)
     start_after_time_field = TimeField(label=_('Time HH:MM'), required=False)
     end_before_field = DateFormField(label=_('Date YYYY-MM-DD'), required=False)
@@ -27,4 +29,3 @@ class ShiftFilterForm(forms.Form):
         events = user.events
         self.fields['select_event_field'].queryset = events
         self.has_events = events.count() > 0
-

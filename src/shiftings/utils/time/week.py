@@ -24,7 +24,12 @@ class WeekDay(IntegerChoices):
 
 
 class WeekDayField(PositiveSmallIntegerField):
-    def __init__(self, choices: Any = None, verbose_name: str = _('Day of the Week'), validators: Any = None,
-                 **kwargs: Any) -> None:
-        super().__init__(choices=(choices or WeekDay.choices), verbose_name=verbose_name,
-                         validators=(validators or [MinValueValidator(0), MaxValueValidator(6)]), **kwargs)
+    def __init__(
+        self, choices: Any = None, verbose_name: str = _('Day of the Week'), validators: Any = None, **kwargs: Any
+    ) -> None:
+        super().__init__(
+            choices=(choices or WeekDay.choices),
+            verbose_name=verbose_name,
+            validators=(validators or [MinValueValidator(0), MaxValueValidator(6)]),
+            **kwargs,
+        )

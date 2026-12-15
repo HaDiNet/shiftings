@@ -17,27 +17,27 @@ class WeekView(CalendarBaseView):
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
         theday = date.fromisoformat(self.kwargs.get('theday')) if 'theday' in self.kwargs else date.today()
-        shift_filter = (Q(start__date=theday) | Q(end__date=theday) |
-                        Q(start__lt=theday, end__gt=theday))
+        shift_filter = Q(start__date=theday) | Q(end__date=theday) | Q(start__lt=theday, end__gt=theday)
         shift_filter &= self.get_filters()
         shifts = Shift.objects.filter(shift_filter).order_by('shift_type', 'start', 'end')
-        context.update({
-            'theday': theday,
-            'nextday': theday + timedelta(days=1),
-            'prevday': theday - timedelta(days=1),
-            'day_hours': list(range(24)),
-            'shifts': [self.get_shift_day_metadata(theday, shift) for shift in
-                       shifts]
-            # 'weeks': self.get_weeks(),
-            # 'last_url': self.get_nav_url() + '?' + urlencode({
-            #     'month': last_month.month,
-            #     'year': last_month.year
-            # }),
-            # 'next_url': self.get_nav_url() + '?' + urlencode({
-            #     'month': next_month.month,
-            #     'year': next_month.year
-            # })
-        })
+        context.update(
+            {
+                'theday': theday,
+                'nextday': theday + timedelta(days=1),
+                'prevday': theday - timedelta(days=1),
+                'day_hours': list(range(24)),
+                'shifts': [self.get_shift_day_metadata(theday, shift) for shift in shifts],
+                # 'weeks': self.get_weeks(),
+                # 'last_url': self.get_nav_url() + '?' + urlencode({
+                #     'month': last_month.month,
+                #     'year': last_month.year
+                # }),
+                # 'next_url': self.get_nav_url() + '?' + urlencode({
+                #     'month': next_month.month,
+                #     'year': next_month.year
+                # })
+            }
+        )
         return context
 
     def get_shift_day_metadata(self, day: date, shift: Shift):
@@ -96,15 +96,17 @@ class WeekOverviewCalendar(HTMLCalendar):
             s = '%s' % month_name[themonth]
         prev_month = self.current_day.replace(day=1) - relativedelta(months=1)
         next_month = self.current_day.replace(day=1) + relativedelta(months=1)
-        return (f'<tr>'
-                f'<th class="pe-pointer"'
-                f' onclick="window.location.href=\'?month={prev_month.month}&year={prev_month.year}\'">'
-                f'<i class="fas fa-left-long"></i></th>'
-                f'<th colspan="5" class="{self.cssclass_month_head}">{s}</th>'
-                f'<th class="pe-pointer"'
-                f' onclick="window.location.href=\'?month={next_month.month}&year={next_month.year}\'">'
-                f'<i class="fas fa-right-long"></i></th>'
-                f'</tr>')
+        return (
+            f'<tr>'
+            f'<th class="pe-pointer"'
+            f' onclick="window.location.href=\'?month={prev_month.month}&year={prev_month.year}\'">'
+            f'<i class="fas fa-left-long"></i></th>'
+            f'<th colspan="5" class="{self.cssclass_month_head}">{s}</th>'
+            f'<th class="pe-pointer"'
+            f' onclick="window.location.href=\'?month={next_month.month}&year={next_month.year}\'">'
+            f'<i class="fas fa-right-long"></i></th>'
+            f'</tr>'
+        )
 
     def formatday(self, day, weekday):
         """

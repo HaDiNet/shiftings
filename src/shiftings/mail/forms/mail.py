@@ -17,25 +17,26 @@ class MailForm(forms.Form):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields['attachments'].widget.attrs['multiple'] = True
-        
+
     def clean(self) -> dict[str, Any]:
         cleaned_data = super().clean()
         attachments = self.files.getlist('attachments')
         for attachment in attachments:
-            if attachment.size > MAX_ATTACHMENT_SIZE_MB * 1024 * 1024: # Convert MB to bytes
+            if attachment.size > MAX_ATTACHMENT_SIZE_MB * 1024 * 1024:  # Convert MB to bytes
                 self.add_error('attachments', _('Each attachment must be smaller than 10 MB.'))
                 break
-            
+
         if sum(attachment.size for attachment in attachments) > MAX_TOTAL_ATTACHMENT_SIZE_MB * 1024 * 1024:
             self.add_error('attachments', _('Total attachment size must be smaller than 25 MB.'))
-            
+
         return cleaned_data
 
 
 class OrganizationMailForm(MailForm):
     membership_types = forms.ModelMultipleChoiceField(
-        queryset=MembershipType.objects.none(), required=False,
-        help_text=_('Send the mail only to specific membership types. Or leave blank to send to all.')
+        queryset=MembershipType.objects.none(),
+        required=False,
+        help_text=_('Send the mail only to specific membership types. Or leave blank to send to all.'),
     )
 
     organization: Organization
@@ -49,8 +50,9 @@ class OrganizationMailForm(MailForm):
 
 class ShiftParticipantMailForm(MailForm):
     shift_types = forms.ModelMultipleChoiceField(
-        queryset=ShiftType.objects.none(), required=False,
-        help_text=_('Send the mail only to specific shift types. Or leave blank to send to all.')
+        queryset=ShiftType.objects.none(),
+        required=False,
+        help_text=_('Send the mail only to specific shift types. Or leave blank to send to all.'),
     )
     start = DateTimeFormField(label=_('Start Time'), required=True)
     end = DateTimeFormField(label=_('End Time'), required=True)

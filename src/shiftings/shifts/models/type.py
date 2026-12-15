@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any, TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from colorfield.fields import ColorField
 from django.conf import settings
@@ -33,10 +33,20 @@ class ShiftTypeManager(models.Manager):
 
 
 class ShiftType(models.Model):
-    organization = models.ForeignKey('organizations.Organization', on_delete=models.CASCADE,
-                                     verbose_name=_('Organization'), related_name='shift_types')
-    group = models.ForeignKey('ShiftTypeGroup', on_delete=models.SET_NULL, verbose_name=_('Group'),
-                              related_name='shift_types', blank=True, null=True)
+    organization = models.ForeignKey(
+        'organizations.Organization',
+        on_delete=models.CASCADE,
+        verbose_name=_('Organization'),
+        related_name='shift_types',
+    )
+    group = models.ForeignKey(
+        'ShiftTypeGroup',
+        on_delete=models.SET_NULL,
+        verbose_name=_('Group'),
+        related_name='shift_types',
+        blank=True,
+        null=True,
+    )
     name = models.CharField(max_length=100, verbose_name=_('Name'))
     color = ColorField(default='#FD7E14', format='hex', samples=settings.SHIFT_COLOR_PALETTE)
 
@@ -46,8 +56,9 @@ class ShiftType(models.Model):
         default_permissions = ()
         ordering = ['group', 'name']
         constraints = [
-            models.UniqueConstraint(fields=['organization', 'name'],
-                                    name='shift_type_organization_name_unique_constraint'),
+            models.UniqueConstraint(
+                fields=['organization', 'name'], name='shift_type_organization_name_unique_constraint'
+            ),
         ]
 
     def __str__(self) -> str:

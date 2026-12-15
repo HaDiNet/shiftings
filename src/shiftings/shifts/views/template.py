@@ -101,6 +101,7 @@ class TemplateGroupParticipationPermissionEditView(ParticipationPermissionEditVi
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         shift_template = self.get_object()
-        context['inherited_permissions'] = shift_template.inherited_participation_permissions \
-            .order_by('referred_content_type', 'referred_object_id')
+        context['inherited_permissions'] = shift_template.inherited_participation_permissions.order_by(
+            'referred_content_type', 'referred_object_id'
+        )
         return context

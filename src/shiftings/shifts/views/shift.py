@@ -39,14 +39,19 @@ class ShiftDetailView(UserPassesTestMixin, BaseLoginMixin, DetailView):
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
-        context.update({
-            'add_self_form': AddSelfParticipantForm(self.object, initial={
-                'user': self.request.user,
-            }),
-            'current_date': date.today(),
-            'user_is_participant': self.object.is_participant(self.request.user),
-            'can_see_participants': self.object.can_see_participants(self.request.user)
-        })
+        context.update(
+            {
+                'add_self_form': AddSelfParticipantForm(
+                    self.object,
+                    initial={
+                        'user': self.request.user,
+                    },
+                ),
+                'current_date': date.today(),
+                'user_is_participant': self.object.is_participant(self.request.user),
+                'can_see_participants': self.object.can_see_participants(self.request.user),
+            }
+        )
         return context
 
 
@@ -109,12 +114,9 @@ class ShiftEditView(OrganizationPermissionMixin, CreateOrUpdateView):
         context = super().get_context_data(**kwargs)
         if self.is_create():
             org = self.get_organization()
-            context['org_template_form'] = SelectOrgShiftTemplateGroupForm(organization=org,
-                                                                           initial={
-                                                                               'date_field': self.request.GET.get(
-                                                                                   'date',
-                                                                                   date.today())
-                                                                           })
+            context['org_template_form'] = SelectOrgShiftTemplateGroupForm(
+                organization=org, initial={'date_field': self.request.GET.get('date', date.today())}
+            )
             context['org_template_success'] = reverse('shift_create_from_template', args=[org.pk])
         return context
 

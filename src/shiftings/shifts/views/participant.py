@@ -44,11 +44,13 @@ class AddOtherParticipantView(OrganizationPermissionMixin, CreateView):
 
     def form_valid(self, form: AddSelfParticipantForm) -> HttpResponse:
         shift = self.get_shift()
-        if (shift.start.date() < date.today()
-                and not self.request.user.has_perm('organizations.add_to_past_shift', self.get_organization())):
+        if shift.start.date() < date.today() and not self.request.user.has_perm(
+            'organizations.add_to_past_shift', self.get_organization()
+        ):
             raise Http403()
-        if (not self.request.user.has_perm('organizations.add_non_members_to_shifts', self.get_organization())
-                and not self.get_organization().is_member(form.cleaned_data['user'])):
+        if not self.request.user.has_perm(
+            'organizations.add_non_members_to_shifts', self.get_organization()
+        ) and not self.get_organization().is_member(form.cleaned_data['user']):
             raise Http403()
         self.object = form.save()
         shift.participants.add(self.object)
@@ -64,8 +66,9 @@ class AddSelfParticipantView(AddOtherParticipantView):
     permission_required = 'organizations.participate_in_shift'
 
     def has_permission(self) -> bool:
-        if (self.get_shift().start.date() < date.today()
-                and not self.request.user.has_perm('organizations.add_to_past_shift', self.get_organization())):
+        if self.get_shift().start.date() < date.today() and not self.request.user.has_perm(
+            'organizations.add_to_past_shift', self.get_organization()
+        ):
             return False
         if self.get_shift().can_participate(self.request.user):
             return True

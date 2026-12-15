@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from datetime import date
-from typing import Optional, TYPE_CHECKING
+from typing import TYPE_CHECKING, Optional
 
 from django.conf import settings
 from django.contrib.contenttypes.fields import GenericRelation
@@ -26,19 +26,29 @@ class Organization(models.Model):
 
     email = models.EmailField(verbose_name=_('E-Mail'), blank=True, null=True)
     telephone_number = PhoneNumberField(verbose_name=_('Telephone Number'), blank=True, null=True)
-    website = models.URLField(verbose_name=_('Website'), blank=True, null=True,
-                              help_text=_('Include Protocol i.E. https://example.com'))
+    website = models.URLField(
+        verbose_name=_('Website'), blank=True, null=True, help_text=_('Include Protocol i.E. https://example.com')
+    )
 
-    description = models.TextField(max_length=1000, verbose_name=_('Description'), blank=True, null=True,
-                                   help_text=_('A maximum of {amount} characters is allowed').format(amount=1000))
-    confirm_participation_active = models.BooleanField(verbose_name=_('Confirm Participants'), default=False,
-                                                       help_text=_('Whether the participants can be confirmed or '
-                                                                   'not. Default: False'))
+    description = models.TextField(
+        max_length=1000,
+        verbose_name=_('Description'),
+        blank=True,
+        null=True,
+        help_text=_('A maximum of {amount} characters is allowed').format(amount=1000),
+    )
+    confirm_participation_active = models.BooleanField(
+        verbose_name=_('Confirm Participants'),
+        default=False,
+        help_text=_('Whether the participants can be confirmed or not. Default: False'),
+    )
 
-    participation_permissions = GenericRelation('shifts.ParticipationPermission',
-                                                content_type_field='referred_content_type',
-                                                object_id_field='referred_object_id',
-                                                related_query_name='ref_org')
+    participation_permissions = GenericRelation(
+        'shifts.ParticipationPermission',
+        content_type_field='referred_content_type',
+        object_id_field='referred_object_id',
+        related_query_name='ref_org',
+    )
 
     # members: RelatedManager[Membership]
     # summary_settings: RelatedManager[OrganizationSummarySettings]
@@ -74,9 +84,10 @@ class Organization(models.Model):
     @property
     def users(self) -> QuerySet[User]:
         from shiftings.accounts.models import User
+
         return (
-                User.objects.filter(pk__in=self.members.filter(user__isnull=False).values_list('user__pk'))
-                | User.objects.filter(groups__pk__in=self.members.filter(group__isnull=False).values_list('group__pk'))
+            User.objects.filter(pk__in=self.members.filter(user__isnull=False).values_list('user__pk'))
+            | User.objects.filter(groups__pk__in=self.members.filter(group__isnull=False).values_list('group__pk'))
         ).distinct()
 
     def get_users_with_membership(self, membership_types: Optional[QuerySet[MembershipType]] = None) -> QuerySet[User]:
@@ -87,6 +98,7 @@ class Organization(models.Model):
         for member in self.members.filter(query):
             user_pks.update(member.user_pks)
         from shiftings.accounts.models import User
+
         return User.objects.filter(pk__in=user_pks)
 
     @property
@@ -103,6 +115,7 @@ class Organization(models.Model):
 
     def is_admin(self, user: User) -> bool:
         from shiftings.accounts.models import User
+
         if not isinstance(user, User):
             return False
         query = Q(type__admin=True) & (Q(user=user) | Q(group__in=user.groups.all()))

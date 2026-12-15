@@ -4,7 +4,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('shifts', '0001_initial'),
     ]
@@ -13,6 +12,10 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='participant',
             name='confirmed',
-            field=models.BooleanField(default=False, help_text='Whether the participant has taken part in the shift or not. Default: False', verbose_name='Participation confirmed'),
+            field=models.BooleanField(
+                default=False,
+                help_text='Whether the participant has taken part in the shift or not. Default: False',
+                verbose_name='Participation confirmed',
+            ),
         ),
     ]

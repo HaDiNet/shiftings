@@ -16,8 +16,9 @@ from shiftings.utils.views.formset import ModelFormsetBaseView
 T = TypeVar('T', bound=Model)
 
 
-class ParticipationPermissionEditView(OrganizationPermissionMixin, ModelFormsetBaseView[ParticipationPermission],
-                                      TemplateView, Generic[T], ABC):
+class ParticipationPermissionEditView(
+    OrganizationPermissionMixin, ModelFormsetBaseView[ParticipationPermission], TemplateView, Generic[T], ABC
+):
     form_class = ParticipationPermissionFormSet
     template_name = 'shifts/edit_participation_permissions.html'
     permission_required = 'organizations.admin'
@@ -47,11 +48,13 @@ class ParticipationPermissionEditView(OrganizationPermissionMixin, ModelFormsetB
         obj = self.get_object()
         context['object'] = obj
         context['organization'] = self.get_organization()
-        context['instructions'] = _('<p>Any Permission present will be applied to all Shifts belonging to "{object}". '
-                                    'If the object is a shift only this shift will be affected. <br> <br>'
-                                    'Permissions can only be more specific than their inherited permissions. '
-                                    'You can apply Permissions to "All Users" or specific other organizations.'
-                                    '</p>').format(object=obj.display)
+        context['instructions'] = _(
+            '<p>Any Permission present will be applied to all Shifts belonging to "{object}". '
+            'If the object is a shift only this shift will be affected. <br> <br>'
+            'Permissions can only be more specific than their inherited permissions. '
+            'You can apply Permissions to "All Users" or specific other organizations.'
+            '</p>'
+        ).format(object=obj.display)
         return context
 
     def form_valid(self, formset: ParticipationPermissionFormSet):
@@ -72,8 +75,9 @@ class ShiftParticipationPermissionEditView(ParticipationPermissionEditView[Shift
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         shift = self.get_object()
-        context['inherited_permissions'] = shift.inherited_participation_permissions \
-            .order_by('referred_content_type', 'referred_object_id')
+        context['inherited_permissions'] = shift.inherited_participation_permissions.order_by(
+            'referred_content_type', 'referred_object_id'
+        )
         return context
 
 

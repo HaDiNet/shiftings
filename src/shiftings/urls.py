@@ -13,6 +13,7 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
@@ -31,13 +32,14 @@ urlpatterns = [
     path('organizations/', include('shiftings.organizations.urls')),
     path('events/', include('shiftings.events.urls')),
     path('calendar/', include('shiftings.cal.urls')),
-
     # totally legit search
-    path('search/', RedirectView.as_view(url='https://www.youtube.com/watch?v=dQw4w9WgXcQ'))
+    path('search/', RedirectView.as_view(url='https://www.youtube.com/watch?v=dQw4w9WgXcQ')),
 ]
 
 urlpatterns.extend(static(settings.STATIC_URL, document_root=settings.STATIC_ROOT, show_indexes=True))
 urlpatterns.extend(static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT))
 
 if not settings.DEBUG and settings.SERVE_MEDIA_SERVER:
-    urlpatterns.append(re_path(r'^media/(?P<file>.*)$', serve_protected, name='serve_protected_media'),)
+    urlpatterns.append(
+        re_path(r'^media/(?P<file>.*)$', serve_protected, name='serve_protected_media'),
+    )

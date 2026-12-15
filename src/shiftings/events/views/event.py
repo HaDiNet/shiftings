@@ -27,15 +27,12 @@ class EventListView(BasePermissionMixin, ListView):
     def get_queryset(self) -> QuerySet:
         search_param = self.request.GET.get('search_param')
         if search_param is not None:
-            return Event.objects.filter(Q(organization__name__icontains=search_param) |
-                                        Q(name__icontains=search_param))
+            return Event.objects.filter(Q(organization__name__icontains=search_param) | Q(name__icontains=search_param))
         return Event.objects.all()
 
 
 class FutureEventsListView(EventListView):
-    extra_context = {
-        'future': True
-    }
+    extra_context = {'future': True}
 
     def get_queryset(self) -> QuerySet:
         return super().get_queryset().filter(end_date__gte=date.today())
@@ -52,16 +49,14 @@ class MyEventsListView(BaseMixin, ListView):
         search_param = self.request.GET.get('search_param')
         query = Q()
         if search_param is not None:
-            query &= (Q(organization__name__icontains=search_param) | Q(name__icontains=search_param))
+            query &= Q(organization__name__icontains=search_param) | Q(name__icontains=search_param)
         if self.request.user.is_authenticated:
             return self.request.user.events.filter(query)
         return Event.objects.filter(public=True).filter(query)
 
 
 class MyFutureEventsListView(MyEventsListView):
-    extra_context = {
-        'future': True
-    }
+    extra_context = {'future': True}
 
     def get_queryset(self) -> QuerySet:
         return super().get_queryset().filter(end_date__gte=date.today())

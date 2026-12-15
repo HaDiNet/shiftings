@@ -33,17 +33,22 @@ class BaseMixin(AccessMixin, ContextMixin, ABC):
             request.session['saved_path'] = {
                 'title': str(self.get_title()),
                 'path': request.path,
-                'params': request.GET
+                'params': request.GET,
             }
         return super().dispatch(request, *args, **kwargs)
 
     def get_breadcrumbs(self, **kwargs) -> list[tuple[str, Optional[str]]]:
         if 'saved_path' not in self.request.session:
             return []
-        return [(self.request.session['saved_path']['title'],
-                 self.request.session['saved_path']['path'] + '?' +
-                 urlencode(self.request.session['saved_path']['params'])),
-                (self.get_title(), None)]
+        return [
+            (
+                self.request.session['saved_path']['title'],
+                self.request.session['saved_path']['path']
+                + '?'
+                + urlencode(self.request.session['saved_path']['params']),
+            ),
+            (self.get_title(), None),
+        ]
 
     def _get_object(self, cls: Type[T], pk_url_kwarg: str) -> T:
         return self._get_object_from_pk(cls, self.kwargs.get(pk_url_kwarg))

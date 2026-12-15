@@ -1,4 +1,4 @@
-from calendar import day_name, HTMLCalendar
+from calendar import HTMLCalendar, day_name
 from datetime import date
 from typing import Any, Dict, List, Union
 
@@ -21,8 +21,9 @@ class MonthCalenderView(CalendarBaseView):
 
     def get_title(self) -> str:
         if 'themonth' in self.kwargs:
-            return _('Month {year}/{month:0>2}').format(year=self.kwargs.get('theyear', None),
-                                                        month=self.kwargs.get('themonth', None))
+            return _('Month {year}/{month:0>2}').format(
+                year=self.kwargs.get('theyear', None), month=self.kwargs.get('themonth', None)
+            )
         return _('Month Overview')
 
     def get_date(self) -> date:
@@ -65,8 +66,7 @@ class BaseCalendar(HTMLCalendar):
 
     def get_shifts(self, _date: date) -> Union[List[Shift], QuerySet[Shift]]:
 
-        time_filter = (Q(start__date=_date) | Q(end__date=_date, end__gt=_date) |
-                       Q(start__lt=_date, end__gt=_date))
+        time_filter = Q(start__date=_date) | Q(end__date=_date, end__gt=_date) | Q(start__lt=_date, end__gt=_date)
         return Shift.objects.filter(self.shift_filter & time_filter).order_by('start', 'end')
 
     def can_see_shift(self, shift: Shift) -> bool:
@@ -86,8 +86,11 @@ class BaseCalendar(HTMLCalendar):
             return []
         if self.request.GET.get('filter') == 'organization' and 'organization' in self.request.GET:
             r_shifts = r_shifts.filter(organization__pk=self.request.GET.get('organization'))
-        return [recurring_shift for recurring_shift in r_shifts if
-                recurring_shift.matches_day(_date) and recurring_shift.enabled]
+        return [
+            recurring_shift
+            for recurring_shift in r_shifts
+            if recurring_shift.matches_day(_date) and recurring_shift.enabled
+        ]
 
     def can_see_recurring_shift(self, recurring_shift: RecurringShift) -> bool:
         return False
@@ -107,10 +110,9 @@ class BaseCalendar(HTMLCalendar):
             'weekday_names': day_name,
             'weeks': self.get_weeks(),
             'last_url': self.get_nav_url([last_month.month, last_month.year]),
-            'next_url': self.get_nav_url([next_month.month, next_month.year])
+            'next_url': self.get_nav_url([next_month.month, next_month.year]),
         }
-        return render_to_string('cal/template/month_calendar.html', context=context,
-                                request=self.request)
+        return render_to_string('cal/template/month_calendar.html', context=context, request=self.request)
 
     def render_shift(self, shift: Shift) -> str:
         context = {

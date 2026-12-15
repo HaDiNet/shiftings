@@ -18,13 +18,15 @@ register = template.Library()
 
 @register.inclusion_tag('shifts/template/shift_card.html', takes_context=True)
 def shift_card(context, shift) -> dict[str, Any]:
-    context.update({
-        'shift': shift,
-        'organization': shift.organization,
-        'current_date': date.today(),
-        'add_self_form': AddSelfParticipantForm(shift, initial={'user': context['request'].user}),
-        'user_is_participant': shift.is_participant(context['request'].user),
-    })
+    context.update(
+        {
+            'shift': shift,
+            'organization': shift.organization,
+            'current_date': date.today(),
+            'add_self_form': AddSelfParticipantForm(shift, initial={'user': context['request'].user}),
+            'user_is_participant': shift.is_participant(context['request'].user),
+        }
+    )
     return context
 
 
@@ -68,13 +70,15 @@ def member_shift_summary(context, org, show_all_users: bool = False, show_future
             for shift_type_group in groups
         ]
         others_amount = org.shifts.filter(time_filter, other_filter, participants__user__pk__in=pks).count()
-        members.append({
-            'pk': user.pk,
-            'name': user.display,
-            'groups': group_amounts,
-            'other': others_amount,
-            'total': sum(group_amounts) + others_amount
-        })
+        members.append(
+            {
+                'pk': user.pk,
+                'name': user.display,
+                'groups': group_amounts,
+                'other': others_amount,
+                'total': sum(group_amounts) + others_amount,
+            }
+        )
     members.sort(key=lambda member: -member['total'])
     context['members'] = members
     return context
@@ -105,13 +109,15 @@ def small_shift_display(context, shift) -> dict[str, Any]:
         status_class = 'border-warning'
     else:
         status_class = 'border-danger'
-    context.update({
-        'shift': shift,
-        'organization': shift.organization,
-        'current_date': date.today(),
-        'user_is_participant': shift.is_participant(context['request'].user),
-        'shift_status_border': status_class
-    })
+    context.update(
+        {
+            'shift': shift,
+            'organization': shift.organization,
+            'current_date': date.today(),
+            'user_is_participant': shift.is_participant(context['request'].user),
+            'shift_status_border': status_class,
+        }
+    )
     return context
 
 

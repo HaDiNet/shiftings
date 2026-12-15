@@ -1,5 +1,5 @@
 from abc import ABC
-from typing import Any, cast, Dict, Generic, Optional, Type, TypeVar
+from typing import Any, Dict, Generic, Optional, Type, TypeVar, cast
 
 from django.db import transaction
 from django.db.models import Model, QuerySet
@@ -30,9 +30,9 @@ class ModelFormsetBaseView(TemplateResponseMixin, ModelFormMixin, Generic[T], AB
 
     def get_formset(self, post: Optional[Any] = None) -> Any:
         formset_class = cast(Type[BaseModelFormSet], self.form_class)
-        return formset_class(post, initial=self.get_form_data(),
-                             form_kwargs=self.get_form_kwargs(),
-                             queryset=self.get_form_queryset())
+        return formset_class(
+            post, initial=self.get_form_data(), form_kwargs=self.get_form_kwargs(), queryset=self.get_form_queryset()
+        )
 
     def get_form(self, *args: Any, **kwargs: Any) -> None:
         return None

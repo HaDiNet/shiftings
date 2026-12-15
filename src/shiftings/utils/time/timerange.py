@@ -1,5 +1,5 @@
 import calendar
-from datetime import date, datetime, MAXYEAR, MINYEAR
+from datetime import MAXYEAR, MINYEAR, date, datetime
 from typing import Optional
 
 from django.db import models
@@ -46,8 +46,10 @@ class TimeRangeType(models.IntegerChoices):
 
         start_year, end_year = fix_years(*self.get_years(year))
         start_month, end_month = fix_months(*self.get_months(month))
-        return (datetime(start_year, start_month, 1),
-                datetime(end_year, end_month, calendar.monthrange(end_year, end_month)[1], 23, 59, 59, 999999))
+        return (
+            datetime(start_year, start_month, 1),
+            datetime(end_year, end_month, calendar.monthrange(end_year, end_month)[1], 23, 59, 59, 999999),
+        )
 
     def get_months(self, month: int) -> tuple[int, int]:
         if self is TimeRangeType.Month:

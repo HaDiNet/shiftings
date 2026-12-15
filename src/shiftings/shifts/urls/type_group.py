@@ -1,8 +1,12 @@
 from django.urls import path
 
 from shiftings.shifts.views.type_group import (
-    ShiftTypeGroupDetailView, ShiftTypeGroupEditView, ShiftTypeGroupListView, ShiftTypeGroupMoveDownView,
-    ShiftTypeGroupMoveUpView, ShiftTypeGroupRemoveView
+    ShiftTypeGroupDetailView,
+    ShiftTypeGroupEditView,
+    ShiftTypeGroupListView,
+    ShiftTypeGroupMoveDownView,
+    ShiftTypeGroupMoveUpView,
+    ShiftTypeGroupRemoveView,
 )
 
 urlpatterns = [

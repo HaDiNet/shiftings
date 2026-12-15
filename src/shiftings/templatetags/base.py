@@ -54,10 +54,7 @@ def do_breadcrumbs(parser, token):
 
 @register.inclusion_tag('template/breadcrumb.html')
 def breadcrumb(title, url_name=None, *args, **kwargs):
-    return {
-        'title': title,
-        'url': reverse(url_name, args=args, kwargs=kwargs) if url_name else None
-    }
+    return {'title': title, 'url': reverse(url_name, args=args, kwargs=kwargs) if url_name else None}
 
 
 @register.filter

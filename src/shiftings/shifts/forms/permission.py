@@ -32,32 +32,39 @@ class ParticipationPermissionForm(forms.ModelForm):
         if organization:
             existing = ParticipationPermission.objects.get_for_instance(self.related_object, None)
             if existing and existing.permission_type >= permission:
-                self.add_error('permission_type_field',
-                               _('Permission would have no effect. '
-                                 'Permission for all Users is more extensive: {permission}')
-                               .format(permission=existing.permission_type.label))
+                self.add_error(
+                    'permission_type_field',
+                    _(
+                        'Permission would have no effect. Permission for all Users is more extensive: {permission}'
+                    ).format(permission=existing.permission_type.label),
+                )
                 return cleaned_data
 
-        inherited: Optional[QuerySet[ParticipationPermission]] = \
-            getattr(self.related_object, 'inherited_participation_permissions', None)
+        inherited: Optional[QuerySet[ParticipationPermission]] = getattr(
+            self.related_object, 'inherited_participation_permissions', None
+        )
         if inherited:
             existing = inherited.filter(organization=organization).order_by('-permission_type_field').first()
             if existing and existing.permission_type >= permission:
-                self.add_error('permission_type_field',
-                               _('Permission would have no effect. '
-                                 'There is an inherited more extensive permission: '
-                                 '{referred_object} ({permission})')
-                               .format(referred_object=existing.referred_object,
-                                       permission=existing.permission_type.label))
+                self.add_error(
+                    'permission_type_field',
+                    _(
+                        'Permission would have no effect. '
+                        'There is an inherited more extensive permission: '
+                        '{referred_object} ({permission})'
+                    ).format(referred_object=existing.referred_object, permission=existing.permission_type.label),
+                )
             elif organization is not None:
                 existing = inherited.filter(organization=None).order_by('-permission_type_field').first()
                 if existing and existing.permission_type >= permission:
-                    self.add_error('permission_type_field',
-                                   _('Permission would have no effect. '
-                                     'There is an inherited more extensive permission for all Users: '
-                                     '{referred_object} ({permission})')
-                                   .format(referred_object=existing.referred_object,
-                                           permission=existing.permission_type.label))
+                    self.add_error(
+                        'permission_type_field',
+                        _(
+                            'Permission would have no effect. '
+                            'There is an inherited more extensive permission for all Users: '
+                            '{referred_object} ({permission})'
+                        ).format(referred_object=existing.referred_object, permission=existing.permission_type.label),
+                    )
 
         return cleaned_data
 
@@ -74,24 +81,36 @@ class BaseParticipationPermissionFormSet(BaseModelFormSet):
             organization = form.cleaned_data['organization']
             if organization in organizations:
                 if organization is not None:
-                    form.add_error('organization',
-                                   _('Can only set one permission for organization "{organization}"')
-                                   .format(organization=organization))
+                    form.add_error(
+                        'organization',
+                        _('Can only set one permission for organization "{organization}"').format(
+                            organization=organization
+                        ),
+                    )
                 form.add_error('organization', _('Can only set one permission for all Users'))
             organizations.append(organization)
         all_users_permissions = [form for form in relevant_forms if form.cleaned_data.get('organization') is None]
         if len(all_users_permissions) > 0:
             all_users_permission = ParticipationPermissionType(
-                all_users_permissions[0].cleaned_data['permission_type_field'])
+                all_users_permissions[0].cleaned_data['permission_type_field']
+            )
             for form in relevant_forms:
-                if form.cleaned_data.get('organization') is not None \
-                        and form.cleaned_data['permission_type_field'] <= all_users_permission:
-                    form.add_error('permission_type_field',
-                                   _('Permission would have no effect. '
-                                     'Permission for all Users is more extensive: {permission}')
-                                   .format(permission=all_users_permission.label))
+                if (
+                    form.cleaned_data.get('organization') is not None
+                    and form.cleaned_data['permission_type_field'] <= all_users_permission
+                ):
+                    form.add_error(
+                        'permission_type_field',
+                        _(
+                            'Permission would have no effect. Permission for all Users is more extensive: {permission}'
+                        ).format(permission=all_users_permission.label),
+                    )
 
 
-ParticipationPermissionFormSet = forms.modelformset_factory(ParticipationPermission, ParticipationPermissionForm,
-                                                            formset=BaseParticipationPermissionFormSet,
-                                                            extra=0, can_delete=True)
+ParticipationPermissionFormSet = forms.modelformset_factory(
+    ParticipationPermission,
+    ParticipationPermissionForm,
+    formset=BaseParticipationPermissionFormSet,
+    extra=0,
+    can_delete=True,
+)
