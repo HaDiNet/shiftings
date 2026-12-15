@@ -7,7 +7,7 @@ from django.contrib import messages
 from django.contrib.auth.mixins import UserPassesTestMixin
 from django.db import transaction
 from django.forms import BaseForm
-from django.http import HttpResponse
+from django.http import HttpResponse, HttpResponseRedirect
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import DetailView
@@ -166,6 +166,7 @@ class ShiftDeleteView(OrganizationPermissionMixin, DeleteView):
             messages.error(request, _('Unable to delete past shifts.'))
             return self.render_to_response(self.get_context_data())
         self.object.delete()
+        return HttpResponseRedirect(self.get_success_url())
 
     def get_success_url(self) -> str:
         return reverse('organization', args=[self.object.organization.pk])
