@@ -49,7 +49,7 @@ class ShiftForm(ModelForm):
         if start and end and start > end:
             raise ValidationError(_('End time must be after start time'))
 
-        ## TODO: raise form error if not valid, but first implement proper error display in template
+        # TODO: raise form error if not valid, but first implement proper error display in template
         max_length = timedelta(minutes=settings.MAX_SHIFT_LENGTH_MINUTES)
         if end - start > max_length:
             self.add_error(

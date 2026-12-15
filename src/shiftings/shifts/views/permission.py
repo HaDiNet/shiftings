@@ -23,7 +23,7 @@ class ParticipationPermissionEditView(
     template_name = 'shifts/edit_participation_permissions.html'
     permission_required = 'organizations.admin'
 
-    def get_object(self) -> T:
+    def get_object(self) -> T:  # pylint: disable=useless-parent-delegation  # narrows the return type
         return super().get_object()
 
     def get_organization(self) -> Organization:
@@ -41,7 +41,7 @@ class ParticipationPermissionEditView(
         return self.get_object().participation_permissions.all()
 
     def get_form_data(self) -> list[ParticipationPermission]:
-        return list()
+        return []
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)

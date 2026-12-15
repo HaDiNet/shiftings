@@ -3,7 +3,7 @@ from typing import Any, Optional
 from django.db.models import QuerySet
 
 from shiftings.accounts.models import User
-from shiftings.mail.forms.mail import OrganizationMailForm, ShiftParticipantMailForm
+from shiftings.mail.forms.mail import ShiftParticipantMailForm
 from shiftings.mail.views.mail import BaseMailView
 from shiftings.organizations.models import Organization
 from shiftings.organizations.views.organization_base import OrganizationPermissionMixin

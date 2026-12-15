@@ -31,7 +31,9 @@ def shift_card(context, shift) -> dict[str, Any]:
 
 
 @register.inclusion_tag('shifts/template/member_shift_summary.html', takes_context=True)
-def member_shift_summary(context, org, show_all_users: bool = False, show_future_shifts: bool = True) -> dict[str, Any]:
+def member_shift_summary(  # pylint: disable=too-many-locals
+    context, org, show_all_users: bool = False, show_future_shifts: bool = True
+) -> dict[str, Any]:
     def get_int(name: str, default: int) -> int:
         try:
             return int(context['request'].GET.get(name, default))
@@ -89,7 +91,7 @@ def calculate_shift_time(shift_time: time, start_delay: timedelta, shift_duratio
     delta = start_delay
     if shift_duration is not None:
         delta += shift_duration
-    format_str = f'%H:%M'
+    format_str = '%H:%M'
     if delta.days > 0:
         format_str += _('Days + {delta_days}').format(delta_days=delta.days)
     return (datetime.combine(date.today(), shift_time) + delta).time().strftime(format_str)

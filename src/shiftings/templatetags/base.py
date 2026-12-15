@@ -53,7 +53,7 @@ def do_breadcrumbs(parser, token):
 
 
 @register.inclusion_tag('template/breadcrumb.html')
-def breadcrumb(title, url_name=None, *args, **kwargs):
+def breadcrumb(title, url_name=None, *args, **kwargs):  # pylint: disable=keyword-arg-before-vararg
     return {'title': title, 'url': reverse(url_name, args=args, kwargs=kwargs) if url_name else None}
 
 

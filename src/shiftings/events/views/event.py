@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
+from abc import ABC
 from datetime import date
 from typing import Any, Optional
 
@@ -12,7 +12,6 @@ from django.views.generic import DetailView, ListView
 from shiftings.events.forms.event import EventForm
 from shiftings.events.models import Event
 from shiftings.organizations.models import Organization
-from shiftings.organizations.views.organization_base import OrganizationPermissionMixin
 from shiftings.utils.typing import UserRequest
 from shiftings.utils.views.base import BaseMixin, BasePermissionMixin
 from shiftings.utils.views.create_update_view import CreateOrUpdateViewWithImageUpload

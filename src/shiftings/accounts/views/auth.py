@@ -29,7 +29,7 @@ class UserLoginView(LoginView):
 
     @property
     def valid_login_methods(self) -> list[str]:
-        result = list()
+        result = []
         if settings.LOCAL_LOGIN_ENABLED:
             result.append('local')
         if settings.LDAP_ENABLED:
@@ -56,7 +56,10 @@ class UserLoginView(LoginView):
             redirect_to = self.get_redirect_url()
             redirect_uri = request.build_absolute_uri(reverse('auth'))
             redirect_uri += f'?{REDIRECT_FIELD_NAME}={redirect_to}'
-            return oauth.shiftings.authorize_redirect(request, redirect_uri)
+            # oauth is defined at module level whenever OAUTH_ENABLED is set
+            return oauth.shiftings.authorize_redirect(  # pylint: disable=possibly-used-before-assignment
+                request, redirect_uri
+            )
         return super().post(request, *args, **kwargs)
 
     def get_template_names(self) -> list[str]:

@@ -77,7 +77,7 @@ class TemplateGroupAddShiftsView(OrganizationPermissionMixin, ModelFormsetBaseVi
         return self.get_group().shifts.all()
 
     def get_form_data(self) -> list[ShiftTemplate]:
-        return list()
+        return []
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)

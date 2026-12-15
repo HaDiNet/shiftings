@@ -10,6 +10,9 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/4.0/ref/settings/
 """
 
+# Settings are composed from app and local modules via star imports.
+# pylint: disable=wildcard-import,unused-wildcard-import,unused-import
+
 import os
 from pathlib import Path
 
@@ -57,7 +60,7 @@ INSTALLED_APPS = [
 FEATURES = {
     'event': False,  # enable events for organizations
     'registration': True,  # enable local registration
-    'gdpr_template': 'local/gdpr_template.sample.html',  # add a template for gpdr compliancy information
+    'gdpr_template': 'local/gdpr_template.sample.html',  # add a template for GDPR compliance information
 }
 
 MIDDLEWARE = [

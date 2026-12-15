@@ -44,9 +44,9 @@ class MonthOverviewCalendar(HTMLCalendar):
         Return a month name as a table row.
         """
         if withyear:
-            s = '%s %s' % (month_name[themonth], theyear)
+            s = f'{month_name[themonth]} {theyear}'
         else:
-            s = '%s' % month_name[themonth]
+            s = month_name[themonth]
         prev_month = self.current_day.replace(day=1) - relativedelta(months=1)
         next_month = self.current_day.replace(day=1) + relativedelta(months=1)
         return (
@@ -67,19 +67,17 @@ class MonthOverviewCalendar(HTMLCalendar):
         """
         if day == 0:
             # day outside month
-            return '<td class="%s">&nbsp;</td>' % self.cssclass_noday
-        else:
-            if day in self.active_days:
-                day_url = (
-                    reverse('overview_day', args=[self.current_day.replace(day=day).isoformat()])
-                    + '?'
-                    + urlencode(
-                        {
-                            'filter': self.model._meta.verbose_name.lower(),
-                            self.model._meta.verbose_name.lower(): self.model.pk,
-                        }
-                    )
+            return f'<td class="{self.cssclass_noday}">&nbsp;</td>'
+        if day in self.active_days:
+            day_url = (
+                reverse('overview_day', args=[self.current_day.replace(day=day).isoformat()])
+                + '?'
+                + urlencode(
+                    {
+                        'filter': self.model._meta.verbose_name.lower(),
+                        self.model._meta.verbose_name.lower(): self.model.pk,
+                    }
                 )
-                return f'<td class="{self.cssclasses[weekday]}"><a class="link" href="{day_url}">{day}</a></td>'
-            else:
-                return f'<td class="{self.cssclasses[weekday]} disabled">{day}</td>'
+            )
+            return f'<td class="{self.cssclasses[weekday]}"><a class="link" href="{day_url}">{day}</a></td>'
+        return f'<td class="{self.cssclasses[weekday]} disabled">{day}</td>'

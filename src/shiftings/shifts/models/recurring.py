@@ -46,7 +46,8 @@ class RecurringShift(models.Model):
     first_occurrence = DateField(
         _('First Occurrence'),
         help_text=_(
-            'Choose a minimum day for first occurrence and the system will automatically choose the next applicable day.'
+            'Choose a minimum day for first occurrence and the system will automatically choose the next applicable '
+            'day.'
         ),
     )
     auto_create_days = models.PositiveSmallIntegerField(
@@ -170,15 +171,15 @@ class RecurringShift(models.Model):
         weekend_warning = None
         if WeekDay.is_weekend(_date):
             if self.weekend_handling is ProblemHandling.Cancel:
-                return None
-            elif self.weekend_handling is ProblemHandling.Warn and self.weekend_warning is not None:
+                return
+            if self.weekend_handling is ProblemHandling.Warn and self.weekend_warning is not None:
                 weekend_warning = self.weekend_warning
         holiday_warning = None
         for holiday in settings.HOLIDAY_REGIONS:
             if _date in holidays.country_holidays(holiday.get('country'), holiday.get('region')):
                 if self.holiday_handling is ProblemHandling.Cancel:
-                    return None
-                elif self.weekend_handling is ProblemHandling.Warn and self.holiday_warning is not None:
+                    return
+                if self.weekend_handling is ProblemHandling.Warn and self.holiday_warning is not None:
                     holiday_warning = self.holiday_warning
 
         shifts = self.template.get_shift_objs(_date, weekend_warning, holiday_warning)

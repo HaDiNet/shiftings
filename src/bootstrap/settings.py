@@ -25,7 +25,7 @@ BOOTSTRAP5 = {
     'horizontal_label_class': 'col-sm-2',
     # Field class to use in horizontal forms.
     'horizontal_field_class': 'col-sm-10',
-    # Field class used for horizontal fields withut a label.
+    # Field class used for horizontal fields without a label.
     'horizontal_field_offset_class': 'offset-sm-2',
     # Set placeholder attributes to label if no placeholder is provided.
     'set_placeholder': True,

@@ -19,7 +19,7 @@ class ModelFormsetBaseView(TemplateResponseMixin, ModelFormMixin, Generic[T], AB
     item_field_name: str
 
     def get_form_kwargs(self) -> dict[str, Any]:
-        return dict()
+        return {}
 
     def get_form_data(self) -> list[T]:
         return list(self.get_form_queryset())
