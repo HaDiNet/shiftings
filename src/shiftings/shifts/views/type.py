@@ -4,7 +4,7 @@ from django.urls import reverse
 from django.views.generic import DeleteView
 
 from shiftings.organizations.models import Organization
-from shiftings.organizations.views.organization_base import OrganizationAdminMixin, OrganizationPermissionMixin
+from shiftings.organizations.views.organization_base import OrganizationAdminMixin
 from shiftings.shifts.forms.type import ShiftTypeForm
 from shiftings.shifts.models import ShiftType
 from shiftings.utils.views.create_update_view import CreateOrUpdateView

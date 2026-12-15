@@ -38,7 +38,7 @@ class PublicEventsFeed(ShiftFeed[Event]):
         return None
 
     def file_name(self, obj: Event) -> str:
-        return f'public_events_shifts.ics'
+        return 'public_events_shifts.ics'
 
     def title(self, obj: Event) -> str:
         return _('Public Events')

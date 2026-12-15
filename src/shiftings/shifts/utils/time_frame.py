@@ -21,7 +21,7 @@ class TimeFrameType(models.IntegerChoices):
     NthDayOfASpecificMonth = 5, _('Nth day of [month]')
     NthWorkdayOfASpecificMonth = 6, _('Nth workday of [month]')
 
-    def matches_day(self, shift: RecurringShift, _date: date) -> bool:
+    def matches_day(self, shift: RecurringShift, _date: date) -> bool:  # pylint: disable=too-many-return-statements
         if self is TimeFrameType.NthWeekdayOfTheMonth:
             return self._matches_nth_weekday_of_the_month(shift, _date)
         if self is TimeFrameType.NthDayOfTheMonth:

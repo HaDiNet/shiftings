@@ -7,4 +7,4 @@ class ShiftsConfig(AppConfig):
 
     # noinspection PyUnresolvedReferences
     def ready(self):
-        from . import signals
+        from . import signals  # noqa: F401  # pylint: disable=unused-import

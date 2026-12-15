@@ -99,7 +99,7 @@ class BaseCalendar(HTMLCalendar):
         params = {'date': _date}
         return f'{recurring_shift.get_absolute_url()}?{urlencode(params)}'
 
-    def get_nav_url(self, args) -> str:  # pylint: disable=no-self-use
+    def get_nav_url(self, args) -> str:
         return reverse('overview_month', args=args)
 
     def format(self) -> str:

@@ -73,7 +73,7 @@ class ShiftFeed(ABC, ICalFeed, Generic[T]):
         return None
 
     def item_attendee(self, item: Shift) -> list[vCalAddress]:
-        attendees = list()
+        attendees = []
         for participant in item.participants.all():
             if participant.user.email:
                 attendee = vCalAddress(f'MAILTO:{participant.user.email}')

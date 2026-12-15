@@ -13,14 +13,14 @@ from shiftings.shifts.models import Participant, Shift, ShiftType
 
 
 class Command(BaseCommand):
-    help = f'Imports shift data into shiftings.'
+    help = 'Imports shift data into shiftings.'
 
     def add_arguments(self, parser):
         parser.add_argument('--path', type=Path, help='path to json file')
         parser.add_argument('--organization', type=int, help='organization id for which the shifts are imported')
 
     def handle(self, *args, **options):
-        with open(options['path']) as file:
+        with open(options['path'], encoding='utf-8') as file:
             shifts: list[dict[str, Any]] = json.load(file)
             if not isinstance(shifts, list):
                 self.stderr.write('File is not a valid json list.')

@@ -44,7 +44,7 @@ class BaseMailView(BaseLoginMixin, FormView, ABC):
             bcc=[user.email for user in users],
             headers={'Reply-To': settings.DEFAULT_FROM_EMAIL},
         )
-        for file in dict(form.files).get('attachments', list()):
+        for file in dict(form.files).get('attachments', []):
             email.attach(file.name, file.file.read(), mimetype=file.content_type)
         email.send()
         messages.success(self.request, _('E-Mail sent to {count} user(s).').format(count=users.count()))

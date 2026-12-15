@@ -1,6 +1,3 @@
-from typing import Any
-
-from django.conf import settings
 from django.contrib.auth.views import PasswordResetConfirmView as DjangoPasswordResetConfirmView
 from django.contrib.auth.views import PasswordResetView as DjangoPasswordResetView
 from django.urls import reverse_lazy

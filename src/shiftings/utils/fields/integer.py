@@ -19,12 +19,12 @@ class EnhancedIntegerField(IntegerField):
         super().__init__(max_value=max_value, min_value=min_value, **kwargs)
 
     def set_min_value(self, min_value: int) -> None:
-        self.min_value = min_value
+        self.min_value = min_value  # pylint: disable=attribute-defined-outside-init
         self.validators.append(MinValueValidator(min_value))
         self.widget.attrs['min'] = min_value
 
     def set_max_value(self, max_value: int) -> None:
-        self.max_value = max_value
+        self.max_value = max_value  # pylint: disable=attribute-defined-outside-init
         self.validators.append(MaxValueValidator(max_value))
         self.widget.attrs['max'] = max_value
 

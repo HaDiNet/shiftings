@@ -6,7 +6,7 @@ from shiftings.shifts.models import RecurringShift
 
 
 class Command(BaseCommand):
-    help = f'Creates recurring shifts within the next days as configured within the shifts.'
+    help = 'Creates recurring shifts within the next days as configured within the shifts.'
 
     def add_arguments(self, parser):
         parser.add_argument('--shift', type=int, help='create only for the shift with this pk')

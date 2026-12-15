@@ -6,4 +6,4 @@ class AccountsConfig(AppConfig):
     name = 'shiftings.accounts'
 
     def ready(self):
-        from . import signals
+        from . import signals  # noqa: F401  # pylint: disable=unused-import

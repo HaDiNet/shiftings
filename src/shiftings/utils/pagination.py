@@ -45,10 +45,9 @@ def get_pagination_context(
             f'{prefix}page_name': page_name,
             f'{prefix}object_list': page.object_list,
         }
-    else:
-        return {
-            f'{prefix}page_obj': None,
-            f'{prefix}paginated': False,
-            f'{prefix}page_name': None,
-            f'{prefix}object_list': iterable,
-        }
+    return {
+        f'{prefix}page_obj': None,
+        f'{prefix}paginated': False,
+        f'{prefix}page_name': None,
+        f'{prefix}object_list': iterable,
+    }

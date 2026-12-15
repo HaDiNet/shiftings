@@ -35,7 +35,7 @@ class OrganizationPermissionBackend(ModelBackend):
         if obj is None:
             return super().get_all_permissions(user_obj)
         if not hasattr(user_obj, '_org_perm_cache'):
-            user_obj._org_perm_cache = dict()
+            user_obj._org_perm_cache = {}
         if obj.pk not in user_obj._org_perm_cache:
             user_obj._org_perm_cache[obj.pk] = self._collect_permissions(user_obj, obj)
         return user_obj._org_perm_cache[obj.pk]
