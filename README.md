@@ -1,11 +1,17 @@
 # Shiftings
 
+<!-- prettier-ignore-start -->
 [![Super-Linter](https://github.com/HaDiNet/shiftings/actions/workflows/super-linter.yml/badge.svg)](https://github.com/HaDiNet/shiftings/actions/workflows/super-linter.yml)
+[![Tests](https://github.com/HaDiNet/shiftings/actions/workflows/run_tests.yml/badge.svg)](https://github.com/HaDiNet/shiftings/actions/workflows/run_tests.yml)
+<!-- Start Coverage Badge -->
+[![Coverage](https://img.shields.io/badge/Coverage-58.7%25-yellow?logo=pytest&logoColor=white)](https://github.com/HaDiNet/shiftings/actions/workflows/run_tests.yml)
+<!-- End Coverage Badge -->
 <!-- Start Integrity Badges -->
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://github.com/HaDiNet/shiftings/actions/workflows/check_integrity.yml)
 [![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](https://github.com/HaDiNet/shiftings/actions/workflows/check_integrity.yml)
 [![Python 3.14](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)](https://github.com/HaDiNet/shiftings/actions/workflows/check_integrity.yml)
 <!-- End Integrity Badges -->
+<!-- prettier-ignore-end -->
 
 This is a simple shift management system. Built and maintained by students from the self-governed student dormitory [HaDiKo](https://www.hadiko.de/).
 
@@ -95,7 +101,9 @@ The Keycloak admin console is available at <http://localhost:8080> (admin/admin)
 
 #### User fixtures
 
-In development mode you can switch between the pre-defined user fixtures with a button in the context menu at the top right of the web page or you can login using the lower case name as username and password (`bob`, `perry` etc.) for local login, or via SSO with the password `password`. **Bob** is a superuser and has access to the [Django admin page](http://127.0.0.1:8000/admin/) and **Perry** is a staff member. The other users have [different access to the first example organization](http://127.0.0.1:8000/organizations/1/admin/) provided by the fixture. Follow the provided links for more info.
+In development mode you can switch between the predefined user fixtures with a button in the context menu at the top right of the web page or you can login using the lower case name as username and password (`bob`, `perry` etc.) for local login, or via SSO with the password `password`.
+**Bob** is a superuser and has access to the [Django admin page](http://127.0.0.1:8000/admin/) and **Perry** is a staff member.
+The other users have [different access to the first example organization](http://127.0.0.1:8000/organizations/1/admin/) provided by the fixture. Follow the provided links for more info.
 
 #### Upgrade Django version
 

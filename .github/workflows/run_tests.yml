@@ -1,0 +1,159 @@
+---
+# Run the pytest suite with coverage across the oldest and newest supported
+# Python versions, write coverage summaries to the Job Summary, and update
+# the coverage badge in README.md on pushes to master.
+name: Tests
+
+on: [push, pull_request, workflow_dispatch, workflow_call]
+
+permissions:
+  contents: read
+
+jobs:
+  python-versions:
+    uses: ./.github/workflows/extract_python_versions.yml
+
+  run-tests:
+    runs-on: ubuntu-latest
+    needs: python-versions
+
+    permissions:
+      contents: read
+
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ${{ fromJson(needs['python-versions'].outputs.matrix-versions) }}
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Depth 2 includes both parents of the PR merge commit so HEAD^1 is the base branch.
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libldap2-dev libsasl2-dev
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[tests]"
+
+      - name: Run pytest with coverage
+        env:
+          PYTHONPATH: ${{ github.workspace }}/src
+          DJANGO_SETTINGS_MODULE: shiftings.settings
+          COVERAGE_FILE: /tmp/.head-coverage
+        run: |
+          pytest \
+            --cov=src/shiftings \
+            --cov-config=pyproject.toml \
+            --cov-report=term-missing:skip-covered \
+            --cov-report=json:/tmp/head-coverage.json \
+            --junitxml=/tmp/pytest-junit.xml
+
+      - name: Measure base branch coverage for PR comparison
+        if: >-
+          github.event_name == 'pull_request' &&
+          matrix.python-version == needs['python-versions'].outputs.newest-version
+        env:
+          WORKSPACE_DIR: ${{ github.workspace }}
+        run: |
+          if git rev-parse --verify HEAD^2 >/dev/null 2>&1; then
+            git diff --name-only HEAD^1 HEAD > /tmp/changed-files.txt
+            git worktree add --detach /tmp/base-repo HEAD^1
+            (
+              cd /tmp/base-repo
+              PYTHONPATH=/tmp/base-repo/src \
+                DJANGO_SETTINGS_MODULE=shiftings.settings \
+                COVERAGE_FILE=/tmp/.base-coverage \
+                pytest \
+                  --cov=src/shiftings \
+                  --cov-config="${WORKSPACE_DIR}/pyproject.toml" \
+                  --cov-report=json:/tmp/base-coverage.json \
+                  -q
+            ) || rm -f /tmp/base-coverage.json
+            git worktree remove --force /tmp/base-repo
+          fi
+
+      - name: Write test and coverage summary to Job Summary
+        if: always()
+        env:
+          PYTHON_VERSION: ${{ matrix.python-version }}
+          NEWEST_VERSION: ${{ needs['python-versions'].outputs.newest-version }}
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          args=(--python-version "${PYTHON_VERSION}")
+          if [ -f /tmp/pytest-junit.xml ]; then
+            args+=(--junit-xml /tmp/pytest-junit.xml)
+          fi
+          if [ -f /tmp/head-coverage.json ]; then
+            args+=(--head-coverage /tmp/head-coverage.json)
+          fi
+          if [ "${PYTHON_VERSION}" = "${NEWEST_VERSION}" ]; then
+            args+=(--detailed)
+            if [ "${EVENT_NAME}" = "pull_request" ] && [ -n "${BASE_REF}" ]; then
+              args+=(--base-ref "${BASE_REF}")
+            fi
+            if [ -f /tmp/base-coverage.json ]; then
+              args+=(--base-coverage /tmp/base-coverage.json)
+            fi
+            if [ -f /tmp/changed-files.txt ]; then
+              args+=(--changed-files /tmp/changed-files.txt)
+            fi
+          fi
+          python .github/workflows/write_test_summary.py "${args[@]}"
+
+      - name: Upload coverage report artifact
+        if: >-
+          github.event_name == 'push' &&
+          github.ref == 'refs/heads/master' &&
+          matrix.python-version == needs['python-versions'].outputs.newest-version
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-report
+          path: /tmp/head-coverage.json
+          retention-days: 1
+
+  update-readme-test-badges:
+    runs-on: ubuntu-latest
+    needs: [python-versions, run-tests]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    concurrency:
+      group: update-readme-test-badges-${{ github.ref }}
+      cancel-in-progress: false
+
+    permissions:
+      contents: write
+
+    steps:
+      # Credentials must persist so git-auto-commit-action can push the badge update.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 # zizmor: ignore[artipacked]
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Download coverage report artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: coverage-report
+          path: /tmp/coverage-artifact
+
+      - name: Update coverage badge in README
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python .github/workflows/update_coverage_badge.py /tmp/coverage-artifact/head-coverage.json
+
+      - uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.1
+        with:
+          commit_message: 'ci: update coverage badge in README'
+          file_pattern: README.md
