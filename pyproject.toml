@@ -80,6 +80,19 @@ where = ['src']
 [tool.setuptools.package-data]
 shiftings = ['py.typed']
 
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = 'shiftings.settings'
+pythonpath = ['src']
+
+[tool.coverage.run]
+source = ['src/shiftings']
+omit = [
+    '*/migrations/*',
+    '*/tests/*',
+    'src/shiftings/wsgi.py',
+    'src/shiftings/local_settings*.py',
+]
+
 [tool.typos.files]
 # Vendored third-party assets, translations and (German) demo fixtures.
 extend-exclude = [
