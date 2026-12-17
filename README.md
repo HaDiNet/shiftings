@@ -4,7 +4,7 @@
 [![Super-Linter](https://github.com/HaDiNet/shiftings/actions/workflows/super-linter.yml/badge.svg)](https://github.com/HaDiNet/shiftings/actions/workflows/super-linter.yml)
 [![Tests](https://github.com/HaDiNet/shiftings/actions/workflows/run_tests.yml/badge.svg)](https://github.com/HaDiNet/shiftings/actions/workflows/run_tests.yml)
 <!-- Start Coverage Badge -->
-[![Coverage](https://img.shields.io/badge/Coverage-58.3%25-yellow?logo=pytest&logoColor=white)](https://github.com/HaDiNet/shiftings/actions/workflows/run_tests.yml)
+[![Coverage](https://img.shields.io/badge/Coverage-85.9%25-green?logo=pytest&logoColor=white)](https://github.com/HaDiNet/shiftings/actions/workflows/run_tests.yml)
 <!-- End Coverage Badge -->
 <!-- Start Integrity Badges -->
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://github.com/HaDiNet/shiftings/actions/workflows/check_integrity.yml)
