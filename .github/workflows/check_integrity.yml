@@ -20,7 +20,7 @@ jobs:
 
     strategy:
       matrix:
-        python-version: ${{ fromJson(needs['python-versions'].outputs.versions) }}
+        python-version: ${{ fromJson(needs['python-versions'].outputs.matrix-versions) }}
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
