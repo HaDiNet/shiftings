@@ -39,9 +39,25 @@ jobs:
           python -m pip install --upgrade pip
           pip install ".[docs]"
       - name: Build documentation and check integrity
+        id: integrity
         run: |
           mkdocs build
           python src/manage.py check --fail-level=WARNING
+      - name: Write integrity summary
+        if: always()
+        env:
+          PYTHON_VERSION: ${{ matrix.python-version }}
+          CHECK_OUTCOME: ${{ steps.integrity.outcome }}
+        run: |
+          {
+            echo "### Integrity Check (Python ${PYTHON_VERSION})"
+            echo ""
+            if [ "${CHECK_OUTCOME}" = "success" ]; then
+              echo "- \`mkdocs build\` and \`manage.py check --fail-level=WARNING\`: **passed**"
+            else
+              echo "- \`mkdocs build\` and \`manage.py check --fail-level=WARNING\`: **${CHECK_OUTCOME}**"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
 
   update-readme-integrity-badges:
     runs-on: ubuntu-latest
