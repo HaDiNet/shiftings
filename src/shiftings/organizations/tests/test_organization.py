@@ -160,6 +160,7 @@ class OrganizationPermissionBoundariesTest(TestCase):
             ('anonymous', 'organizations', {}, 302),
             ('jordan', 'organizations', {}, 403),
             ('jd', 'organizations', {}, 403),
+            ('perry', 'organizations', {}, 200),
             ('bob', 'organizations', {}, 200),
             ('jordan', 'organization_create', {}, 403),
             ('elliot', 'organization_create', {}, 403),
