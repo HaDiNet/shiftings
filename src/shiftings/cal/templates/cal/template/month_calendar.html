@@ -1,3 +1,5 @@
+<!-- htmlhint doctype-first:false, id-class-value:false -->
+<!-- prettier-ignore -->
 <div class="calendar-month">
   <div class="cal-head bg-dark">
     <div class="month-head">
@@ -17,7 +19,7 @@
         </div>
       </div>
     </div>
-    <div class=week-head>
+    <div class="week-head">
       {% for day_name in weekday_names %}
         <div class="day">
           {% trans day_name %}
@@ -30,7 +32,9 @@
       {% for day in week %}
         <div class="{{ day.class }} {{ day.today }}">
           <div class="day-name">
-            <a class="link" href="{% url "overview_day" day.date %}" title="{{ day.date|date }}">{{ day.name }}</a>
+            {% if day.date %}
+              <a class="link" href="{% url 'overview_day' day.date %}" title="{{ day.date|date }}">{{ day.name }}</a>
+            {% endif %}
           </div>
           <div class="calendar-entry-wrapper">
             {% for entry in day.entries %}

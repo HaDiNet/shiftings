@@ -3,7 +3,7 @@ from datetime import date, timedelta
 from typing import Any
 
 from django.db.models import Q
-from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
+from django.http import Http404, HttpRequest, HttpResponse, HttpResponseRedirect
 from django.urls import reverse
 from django.utils.http import urlencode
 from django.utils.translation import gettext_lazy as _
@@ -33,7 +33,13 @@ class DayView(CalendarBaseView, ABC):
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
-        theday = date.fromisoformat(self.kwargs.get('theday')) if 'theday' in self.kwargs else date.today()
+        if 'theday' in self.kwargs:
+            try:
+                theday = date.fromisoformat(self.kwargs['theday'])
+            except ValueError as exc:
+                raise Http404 from exc
+        else:
+            theday = date.today()
         context.update(
             {
                 'current_date': date.today(),
