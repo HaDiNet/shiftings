@@ -14,6 +14,9 @@ class ShiftTypeEditView(OrganizationAdminMixin, CreateOrUpdateView[ShiftType]):
     model = ShiftType
     form_class = ShiftTypeForm
 
+    def get_queryset(self):
+        return ShiftType.objects.all(include_system=True)
+
     def test_func(self) -> bool:
         test = super().test_func()
         if self.is_create() or not test:

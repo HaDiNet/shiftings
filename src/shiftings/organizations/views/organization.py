@@ -21,7 +21,7 @@ from shiftings.utils.views.create_update_view import CreateOrUpdateViewWithImage
 class OrganizationListView(BasePermissionMixin, ListView):
     template_name = 'organizations/list.html'
     model = Organization
-    permission_required = 'organization.admin'
+    permission_required = 'organizations.admin'
     context_object_name = 'organizations'
     extra_context = {'full': True}
 

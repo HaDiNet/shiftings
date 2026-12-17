@@ -84,6 +84,7 @@ class RecurringShiftCreateShiftsView(OrganizationPermissionMixin, SingleObjectMi
     create_date: date
 
     def get(self, request, *args, **kwargs):
+        self.object = self.get_object()
         messages.error(self.request, _('Forbidden Method GET'))
         return HttpResponseRedirect(self.object.get_absolute_url())
 

@@ -244,6 +244,9 @@ class RecurringTemplateTypeAndSummaryViewsTest(TestCase):
         recurring.refresh_from_db()
         self.assertEqual(recurring.name, 'Monthly Meeting Renamed')
 
+        get_blocked = self.client.get(reverse('recurring_create_shifts', args=[recurring.pk]))
+        self.assertRedirects(get_blocked, recurring.get_absolute_url(), fetch_redirect_response=False)
+
         bad_date = self.client.post(reverse('recurring_create_shifts', args=[recurring.pk]), {'create_date': 'bad'})
         self.assertRedirects(bad_date, recurring.get_absolute_url(), fetch_redirect_response=False)
 
@@ -315,7 +318,7 @@ class RecurringTemplateTypeAndSummaryViewsTest(TestCase):
         )
         self.assertEqual(sys_form_resp.status_code, 200)
         system_type = ShiftType.objects.create(organization=self.organization, name='System', color='#000080')
-        self.assertEqual(self.client.get(reverse('shift_type_update', args=[system_type.pk])).status_code, 404)
+        self.assertEqual(self.client.get(reverse('shift_type_update', args=[system_type.pk])).status_code, 403)
 
         create_type = self.client.post(
             reverse('shift_type_create', args=[self.organization.pk]),
